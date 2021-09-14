@@ -1,0 +1,26 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace WorkAround.Models
+{
+    public class Shift
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "This field needs to be set with start-date.")]
+        [DataType(DataType.Date)]
+        public DateTime StartDate { get; set; }
+
+        [Required(ErrorMessage = "This field needs to be set with end-date.")]
+        [DataType(DataType.Date)]
+        public DateTime EndDate { get; set; }
+
+        [Required(ErrorMessage = "Workspace Id is missing.")]
+        public int WorkspaceId { get; set; }
+        public Workspace Workspace { get; set; }
+
+        public int? EmployeeId { get; set; }
+        public Employee Employee { get; set; }
+    }
+}
