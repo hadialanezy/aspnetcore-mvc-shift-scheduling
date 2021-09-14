@@ -1,40 +1,31 @@
-﻿@{
+﻿@model IEnumerable<WorkAround.Models.Shift>
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
 <div class="container-sm">
     <h3>Ledige vakter |<small class="text-muted"> Rema 1000 Hasle</small></h3>
-    <div class="card" style="width: 18rem;">
-        <div class="card-body">
-            <h5 class="card-title">MORGENVAKT</h5>
-            <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
-            <div class="card-text">ONS 22/9</div>
-            <div class="card-text">07:30 - 15:30</div>
-            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                <button class="btn btn-primary me-md-2" type="button">TA VAKT</button>
+
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card" style="width: 18rem; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
+                    <div class="card-body">
+                        <h5 class="card-title">VAKT</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
+                        <div class="card-text">@Html.DisplayFor(modelItem => item.StartDate)</div>
+                        <div class="card-text">
+                            @Html.DisplayFor(modelItem => item.StartDate.Hour):
+                            @Html.DisplayFor(modelItem => item.StartDate.Minute) -
+                            @Html.DisplayFor(modelItem => item.EndDate.Hour):
+                            @Html.DisplayFor(modelItem => item.EndDate.Minute)
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button class="btn btn-primary me-md-2" type="button">TA VAKT</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-        <div class="card-body">
-            <h5 class="card-title">MORGENVAKT</h5>
-            <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
-            <div class="card-text">ONS 22/9</div>
-            <div class="card-text">07:30 - 15:30</div>
-            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                <button class="btn btn-primary me-md-2" type="button">TA VAKT</button>
-            </div>
-        </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-        <div class="card-body">
-            <h5 class="card-title">MORGENVAKT</h5>
-            <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
-            <div class="card-text">ONS 22/9</div>
-            <div class="card-text">07:30 - 15:30</div>
-            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                <button class="btn btn-primary me-md-2" type="button">TA VAKT</button>
-            </div>
-        </div>
-    </div>
+        }
 </div>
