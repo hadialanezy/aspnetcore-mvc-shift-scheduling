@@ -20,6 +20,12 @@ namespace WorkAround.Data
             : base(options)
         {
         }
+
+        //Alternative constructor without DbContextOptions for testing (delete if no workie)
+        public ApplicationDbContext()
+        {
+        }
+
         protected override void OnModelCreating(ModelBuilder modelbuilder)
         {
             const string password = "Academy2!";
