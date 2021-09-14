@@ -3,15 +3,17 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using WorkAround.Data;
 
-namespace WorkAround.Data.Migrations
+namespace WorkAround.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    partial class ApplicationDbContextModelSnapshot : ModelSnapshot
+    [Migration("20210914140426_Initial")]
+    partial class Initial
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -226,6 +228,65 @@ namespace WorkAround.Data.Migrations
                     b.HasIndex("WorkspaceId");
 
                     b.ToTable("AspNetUsers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "C8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "413a8409-e2d5-4c6a-825d-f7df1acbce74",
+                            Email = "ida@hauge.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            Name = "Ida Hauge",
+                            NormalizedEmail = "IDA@HAUGE.COM",
+                            NormalizedUserName = "IDA@HAUGE.COM",
+                            PasswordHash = "AQAAAAEAACcQAAAAEO13rzNtnssXET6+mkHaayJ80uqC5KxS9nJrotrqQQGoEqxY5GaCbhPI87eyn9jFgQ==",
+                            PhoneNumber = "+47 989 89 898",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "66664f9c-e513-4ef7-aabf-3dc99a29ac5a",
+                            TwoFactorEnabled = false,
+                            UserName = "ida@hauge.com",
+                            WorkspaceId = 1
+                        },
+                        new
+                        {
+                            Id = "E8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "eb688b61-df0d-4306-a2f6-e08b108080f0",
+                            Email = "hadi@alanezy.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            Name = "Hadi Alanezy",
+                            NormalizedEmail = "HADI@ALANEZY.COM",
+                            NormalizedUserName = "HADI@ALANEZY.COM",
+                            PasswordHash = "AQAAAAEAACcQAAAAEDNwG5zbJpMlXihstNtXMkxEuWEmjim/4mGQUo7d8kkf7qcg6DASJTdRJr0TX8c7Sw==",
+                            PhoneNumber = "+47 464 64 646",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "42589fe2-3998-494c-947f-3022a5a00ba8",
+                            TwoFactorEnabled = false,
+                            UserName = "hadi@alanezy.com",
+                            WorkspaceId = 1
+                        },
+                        new
+                        {
+                            Id = "D8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "e35080bc-b104-4f06-9dea-da98ad99b914",
+                            Email = "johanne@stemre.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            Name = "Johanne Stemre",
+                            NormalizedEmail = "JOHANNE@STEMRE.COM",
+                            NormalizedUserName = "JOHANNE@STEMRE.COM",
+                            PasswordHash = "AQAAAAEAACcQAAAAELw9V3hhAgVF/GxXgWcH/38ilXhMCxl1LBnmSUx2JgabiNqCMF4E5oLQAlQFEwzmpQ==",
+                            PhoneNumber = "+47 929 29 292",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "26badf20-28e9-47f6-b263-7c764efe0ebb",
+                            TwoFactorEnabled = false,
+                            UserName = "johanne@stemre.com",
+                            WorkspaceId = 1
+                        });
                 });
 
             modelBuilder.Entity("WorkAround.Models.Shift", b =>
@@ -254,6 +315,36 @@ namespace WorkAround.Data.Migrations
                     b.HasIndex("WorkspaceId");
 
                     b.ToTable("Shift");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            EndDate = new DateTime(2021, 9, 20, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartDate = new DateTime(2021, 9, 20, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            WorkspaceId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            EndDate = new DateTime(2021, 9, 20, 23, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartDate = new DateTime(2021, 9, 20, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            WorkspaceId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            EndDate = new DateTime(2021, 9, 21, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartDate = new DateTime(2021, 9, 21, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            WorkspaceId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            EndDate = new DateTime(2021, 9, 22, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartDate = new DateTime(2021, 9, 22, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            WorkspaceId = 1
+                        });
                 });
 
             modelBuilder.Entity("WorkAround.Models.Workspace", b =>
@@ -270,6 +361,13 @@ namespace WorkAround.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Workspace");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Rema 1000 Hasle"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
