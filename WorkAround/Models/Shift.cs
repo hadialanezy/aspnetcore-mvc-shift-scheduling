@@ -20,7 +20,6 @@ namespace WorkAround.Models
         public int WorkspaceId { get; set; }
         public Workspace Workspace { get; set; }
 
-        public int? EmployeeId { get; set; }
         public Employee Employee { get; set; }
     }
 }
