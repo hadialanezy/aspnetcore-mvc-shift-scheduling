@@ -6,6 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using WorkAround.Data;
+using WorkAround.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace WorkAround
 {
