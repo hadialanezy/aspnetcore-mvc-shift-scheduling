@@ -1,5 +1,5 @@
 ﻿@using System.Security.Claims
-@model Employee
+@model IEnumerable<WorkAround.Models.Shift>
 @{
     ViewData["Title"] = "Profil";
 }
@@ -16,10 +16,10 @@
             </div>
             <div class="col-md-8">
                 <div class="card-body">
-                    <h5 class="card-title">@Html.DisplayNameFor(model => model.Name)</h5>
+                    <h5 class="card-title">@Html.DisplayNameFor(model => model.Employee.Name)</h5>
                     <p class="card-text">
                         <div><a href="#">@User.FindFirstValue(ClaimTypes.Email)</a></div>
-                        <div>@Html.DisplayNameFor(model => model.PhoneNumber)</div>
+                        <div>@Html.DisplayNameFor(model => model.Employee.PhoneNumber)</div>
                     </p>
                 </div>
             </div>
