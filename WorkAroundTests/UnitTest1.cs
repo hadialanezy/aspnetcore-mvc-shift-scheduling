@@ -1,54 +1,37 @@
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using NUnit.Framework;
 using WorkAround.Data;
+using WorkAround.Models;
 
 namespace WorkAroundTests
 {
     public class Tests
     {
+        private ApplicationDbContext _context;
+
 		[OneTimeSetUp]
 		public void OneTimeSetup()
 		{
-			using ApplicationDbContext db = new();
-			db.Database.EnsureDeleted();
-			db.Database.Migrate();
-			// NOTE: Instead of Migrate(), above, could use EnsureCreated().
-			//       But Migrate() is better as long as we have the migration data:
-			//       EnsureCreated() won't let us add more migrations later.
-			//db.Database.EnsureCreated();
+            var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
+            optionsBuilder.UseSqlServer(@"Server = (localdb)\MSSQLLocalDB;" +
+                                        "Database = WorkAround;" +
+                                        "Trusted_Connection = True;" +
+                                        "MultipleActiveResultSets = true");
+
+            _context = new ApplicationDbContext(optionsBuilder.Options);
 		}
 
-
-		// NOTE: [Setup] marks a method to be called over and over, before EACH test.
-		[SetUp]
-		public void Setup()
-		{
-			using ApplicationDbContext db = new();
-			// NOTE: Because of cascading delete by default, these two deletes 
-			//       removes everything from the other tables as well.
-			db.RemoveRange(db.Workspace);
-			db.RemoveRange(db.Employee);
-			db.RemoveRange(db.Shift);
-
-			// To restart IDENTITY counting at 1 for the tables with auto-incrementing PKs:
-			// (Hardcoded tablenames - doublecheck singular/plural vs. your naming convention.)
-			db.Database.ExecuteSqlRaw("DBCC CHECKIDENT('Workspace', RESEED, 1)");
-			db.Database.ExecuteSqlRaw("DBCC CHECKIDENT('Employee', RESEED, 1)");
-			db.Database.ExecuteSqlRaw("DBCC CHECKIDENT('Shift', RESEED, 1)");
-
-			db.SaveChanges();
-		}
-
-		//TODO Create class with test methods for adding/pulling info to/from db
+        //TODO Create class with test methods for adding/pulling info to/from db
 		[Test]
-		public void Test_AddThreeSamuraisListNamesOfThoseWithWesternHairstyles()
-		{
-			//EFMethods.AddOneSamurai(new Samurai() { Name = "Williams Adams", Hairstyle = Hairstyle.Western });
-			//EFMethods.AddOneSamurai(new Samurai() { Name = "Tokugawa Leyasu", Hairstyle = Hairstyle.Oicho });
-			//EFMethods.AddOneSamurai(new Samurai() { Name = "Jan Joosten", Hairstyle = Hairstyle.Western });
-			//List<string> result = EfTddMethods.ReadAlphabeticallyAllSamuraiNamesWithSpecificHairstyle(Hairstyle.Western);
-			//CollectionAssert.AreEqual(new[] { "Jan Joosten", "Williams Adams" }, result.ToArray());
-		}
+		public void Test_GiveAShiftToIda()
+        {
+            var ida = new Employee() {Id = "1"};
+            var shift = new Shift();
+            shift.TakeShift(ida.Id);
+
+			Assert.AreEqual(shift.EmployeeId, ida.Id);
+        }
 	}
 }
