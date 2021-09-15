@@ -11,6 +11,11 @@ using WorkAround.Models;
 
 namespace WorkAround.Controllers
 {
+    public class EmployeeIndexViewModel
+    {
+        public Employee User { get; set; }
+        public IEnumerable<Shift> Shifts { get; set; }
+    }
     public class EmployeeController : Controller
     {
         private readonly UserManager<Employee> _userManager;
@@ -26,11 +31,15 @@ namespace WorkAround.Controllers
         public async Task<IActionResult> Index()
         {
             var user = await _userManager.GetUserAsync(HttpContext.User);
-            return View(await _context.Shift.Where(s => s.Employee.Id == user.Id)
-                .Include(s => s.Employee)
-                .Include(s => s.Workspace)
-                .OrderBy(s => s.StartDate)
-                .ToListAsync());
+            var viewModel = new EmployeeIndexViewModel
+            {
+                User = user,
+                Shifts = await _context.Shift.Where(s => s.Employee.Id == user.Id)
+                    .Include(s => s.Workspace)
+                    .OrderBy(s => s.StartDate)
+                    .ToListAsync()
+            };
+            return View(viewModel);
         }
 
         // GET: EmployeeController/Details/5
