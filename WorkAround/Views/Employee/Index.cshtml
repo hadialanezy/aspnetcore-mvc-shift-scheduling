@@ -1,11 +1,11 @@
 ﻿@using System.Security.Claims
-@model IEnumerable<WorkAround.Models.Shift>
+@model WorkAround.Controllers.EmployeeIndexViewModel
 @{
     ViewData["Title"] = "Profil";
 }
 
 <div class="container-sm">
-    <h3>Mine Vakter |<small class="text-muted"> Rema 1000 Hasle</small></h3>
+    <h3>Mine Vakter |<small class="text-muted"> @Html.DisplayFor(model => model.User.Workspace.Name)</small></h3>
     <div class="card mb-3" style="max-width: 540px;">
         <div class="row g-0">
             <div class="col-md-4">
@@ -16,22 +16,22 @@
             </div>
             <div class="col-md-8">
                 <div class="card-body">
-                    <h5 class="card-title">@Html.DisplayNameFor( model => model.Employee)</h5>
+                    <h5 class="card-title">@Html.DisplayFor( model => model.User.Name)</h5>
                     <p class="card-text">
-                        <div><a href="#">@Html.DisplayNameFor(model => model.Employee.Email)</a></div>
-                        <div>@Html.DisplayNameFor(model => model.Employee.PhoneNumber))</div>
+                        <div><a href="#">@Html.DisplayFor(model => model.User.Email)</a></div>
+                        <div>@Html.DisplayFor(model => model.User.PhoneNumber)</div>
                     </p>
                 </div>
             </div>
         </div>
     </div>
 
-    @foreach (var item in Model)
+    @foreach (var item in Model.Shifts)
     {
         <div class="card" style="width: 18rem; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
             <div class="card-body">
                 <h5 class="card-title">VAKT</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
+                <h6 class="card-subtitle mb-2 text-muted">@item.Workspace.Name</h6>
                 <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
                 <div class="card-text">
                     @item.StartDate.ToString("HH:mm") -

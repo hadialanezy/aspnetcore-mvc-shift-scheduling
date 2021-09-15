@@ -28,8 +28,15 @@ namespace WorkAround.Controllers
 
         public async Task<IActionResult> Index()
         {
-            // Needs query to only show shifts where employee_id is null
             return View(await _context.Shift.Where(s => s.WorkspaceId == 1 && s.EmployeeId == null).ToListAsync());
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> TakeShift(int id)
+        {
+            var user = await _userManager.GetUserAsync(HttpContext.User);
+            return RedirectToAction(nameof(Index));
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
