@@ -1,5 +1,4 @@
 ﻿using System;
-using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace WorkAround.Models
@@ -31,6 +30,12 @@ namespace WorkAround.Models
         public int WorkspaceId { get; set; }
         public Workspace Workspace { get; set; }
 
+        public string EmployeeId { get; set; }
         public Employee Employee { get; set; }
+
+        public void TakeShift(string employeeId)
+        {
+            EmployeeId = employeeId;
+        }
     }
 }
