@@ -2,10 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Text;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.VisualBasic;
 using WorkAround.Models;
 
 namespace WorkAround.Data
@@ -17,14 +14,11 @@ namespace WorkAround.Data
         public DbSet<Shift> Shift { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-            : base(options)
-        {
-        }
+            : base(options) { }
 
         //Alternative constructor without DbContextOptions for testing (delete if no workie)
         public ApplicationDbContext()
-        {
-        }
+        { }
 
         protected override void OnModelCreating(ModelBuilder modelbuilder)
         {
@@ -35,7 +29,7 @@ namespace WorkAround.Data
             var hadiGuid = "E8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E";
 
             modelbuilder.Entity<Workspace>().HasData(
-                new Workspace() {Id = 1, Name = "Rema 1000 Hasle"});
+                new Workspace() { Id = 1, Name = "Rema 1000 Hasle" });
 
             var employees = new List<Employee>
             {
@@ -95,19 +89,23 @@ namespace WorkAround.Data
                 new Shift()
                 {
                     Id = 2,
-                    StartDate = new DateTime(2021, 09, 20, 16, 0, 0), EndDate = new DateTime(2021, 09, 20, 23, 0, 0),
+                    StartDate = new DateTime(2021, 09, 20, 16, 0, 0),
+                    EndDate = new DateTime(2021, 09, 20, 23, 0, 0),
                     WorkspaceId = 1
                 },
                 new Shift()
                 {
                     Id = 3,
-                    StartDate = new DateTime(2021, 09, 21, 12, 0, 0), EndDate = new DateTime(2021, 09, 21, 20, 0, 0),
+                    StartDate = new DateTime(2021, 09, 21, 12, 0, 0),
+                    EndDate = new DateTime(2021, 09, 21, 20, 0, 0),
                     WorkspaceId = 1
                 },
                 new Shift()
                 {
                     Id = 4,
-                    StartDate = new DateTime(2021, 09, 22, 8, 0, 0), EndDate = new DateTime(2021, 09, 22, 16, 0, 0), WorkspaceId = 1
+                    StartDate = new DateTime(2021, 09, 22, 8, 0, 0),
+                    EndDate = new DateTime(2021, 09, 22, 16, 0, 0),
+                    WorkspaceId = 1
                 });
             base.OnModelCreating(modelbuilder);
 
