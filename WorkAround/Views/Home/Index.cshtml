@@ -20,11 +20,9 @@
                             @item.EndDate.ToString("HH:mm")
                         </div>
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">                            
-                            <form asp-action="TakeShift">
-                                <input type="hidden" value="@item.Id" />
+                            <form asp-action="TakeShift" asp-route-id="@item.Id">
                                 <button id="take-shift-btn" class="btn btn-primary me-md-2" type="submit">TA VAKT</button>
                             </form>
-                            
                         </div>
                     </div>
                 </div>

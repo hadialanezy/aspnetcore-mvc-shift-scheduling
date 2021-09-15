@@ -31,11 +31,14 @@ namespace WorkAround.Controllers
             return View(await _context.Shift.Where(s => s.WorkspaceId == 1 && s.EmployeeId == null).ToListAsync());
         }
 
-
         [HttpPost]
         public async Task<IActionResult> TakeShift(int id)
         {
             var user = await _userManager.GetUserAsync(HttpContext.User);
+            var shift = await _context.Shift.FindAsync(id);
+            shift.TakeShift(user.Id);
+            _context.Update(shift);
+            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
