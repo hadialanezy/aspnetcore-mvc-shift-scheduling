@@ -1,0 +1,46 @@
+﻿@using System.Security.Claims
+@model Employee
+@{
+    ViewData["Title"] = "Profil";
+}
+
+<div class="container-sm">
+    <h3>Mine Vakter |<small class="text-muted"> Rema 1000 Hasle</small></h3>
+    <div class="card mb-3" style="max-width: 540px;">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" fill="currentColor" class="bi bi-person-bounding-box" viewBox="0 0 16 16">
+                    <path d="M1.5 1a.5.5 0 0 0-.5.5v3a.5.5 0 0 1-1 0v-3A1.5 1.5 0 0 1 1.5 0h3a.5.5 0 0 1 0 1h-3zM11 .5a.5.5 0 0 1 .5-.5h3A1.5 1.5 0 0 1 16 1.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 1-.5-.5zM.5 11a.5.5 0 0 1 .5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 1 0 1h-3A1.5 1.5 0 0 1 0 14.5v-3a.5.5 0 0 1 .5-.5zm15 0a.5.5 0 0 1 .5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a.5.5 0 0 1 0-1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 1 .5-.5z" />
+                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                </svg>
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title">@Html.DisplayNameFor(model => model.Name)</h5>
+                    <p class="card-text">
+                        <div><a href="#">@User.FindFirstValue(ClaimTypes.Email)</a></div>
+                        <div>@Html.DisplayNameFor(model => model.PhoneNumber)</div>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*@foreach (var item in Model)
+    {
+        <div class="card" style="width: 18rem; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
+            <div class="card-body">
+                <h5 class="card-title">VAKT</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
+                <div class="card-text">@Html.DisplayFor(modelItem => item.StartDate)</div>
+                <div class="card-text">
+                    @Html.DisplayFor(modelItem => item.StartDate.Hour):
+                    @Html.DisplayFor(modelItem => item.StartDate.Minute) -
+                    @Html.DisplayFor(modelItem => item.EndDate.Hour):
+                    @Html.DisplayFor(modelItem => item.EndDate.Minute)
+                </div>
+            </div>
+        </div>
+    }*@
+
+</div>
