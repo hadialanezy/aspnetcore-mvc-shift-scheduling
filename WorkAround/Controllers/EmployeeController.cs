@@ -4,15 +4,33 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using WorkAround.Data;
+using WorkAround.Models;
 
 namespace WorkAround.Controllers
 {
     public class EmployeeController : Controller
     {
-        // GET: EmployeeController
-        public ActionResult Index()
+        private readonly UserManager<Employee> _userManager;
+        private readonly ApplicationDbContext _context;
+
+        public EmployeeController(UserManager<Employee> userManager, ApplicationDbContext context)
         {
-            return View();
+            _userManager = userManager;
+            _context = context;
+        }
+
+        // GET: EmployeeController
+        public async Task<IActionResult> Index()
+        {
+            var user = await _userManager.GetUserAsync(HttpContext.User);
+            return View(await _context.Shift.Where(s => s.Employee.Id == user.Id)
+                .Include(s => s.Employee)
+                .Include(s => s.Workspace)
+                .OrderBy(s => s.StartDate)
+                .ToListAsync());
         }
 
         // GET: EmployeeController/Details/5
