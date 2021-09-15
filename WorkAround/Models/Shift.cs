@@ -1,12 +1,23 @@
 ﻿using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace WorkAround.Models
 {
+    public enum ShiftType
+    {
+        Tidligvakt,
+        Mellomvakt,
+        Senvakt
+    }
+
     public class Shift
     {
         [Key]
         public int Id { get; set; }
+
+        [Required(ErrorMessage = "Shift has to be assigned to a ShiftType.")]
+        public ShiftType Type { get; set; }
 
         [Required(ErrorMessage = "This field needs to be set with start-date.")]
         [DataType(DataType.Date)]
