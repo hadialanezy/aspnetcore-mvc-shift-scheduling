@@ -90,7 +90,8 @@ namespace WorkAround.Data
                 {
                     Id = 1,
                     StartDate = new DateTime(2021, 09, 20, 8, 0, 0), EndDate = new DateTime(2021, 09, 20, 16, 0, 0),
-                    WorkspaceId = 1
+                    WorkspaceId = 1,
+                    Employee = Employee.Find(idaGuid)
                 },
                 new Shift()
                 {

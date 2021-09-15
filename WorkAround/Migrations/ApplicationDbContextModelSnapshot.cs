@@ -16,7 +16,7 @@ namespace WorkAround.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
-                .HasAnnotation("ProductVersion", "5.0.9")
+                .HasAnnotation("ProductVersion", "5.0.10")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -200,6 +200,9 @@ namespace WorkAround.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -232,17 +235,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "C8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "413a8409-e2d5-4c6a-825d-f7df1acbce74",
+                            ConcurrencyStamp = "0bea8e4d-fb2f-4e69-8faa-19091612d4fe",
                             Email = "ida@hauge.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Ida Hauge",
                             NormalizedEmail = "IDA@HAUGE.COM",
                             NormalizedUserName = "IDA@HAUGE.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAEO13rzNtnssXET6+mkHaayJ80uqC5KxS9nJrotrqQQGoEqxY5GaCbhPI87eyn9jFgQ==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEI9lQ3Jtzux1VpbHblmW0pgvUYzdJHWCo2cmpRKWzloCMq9Ug0WJvjUjyTx8F2GrzQ==",
                             PhoneNumber = "+47 989 89 898",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "66664f9c-e513-4ef7-aabf-3dc99a29ac5a",
+                            Role = 0,
+                            SecurityStamp = "e690c72f-8c81-4b35-bcd9-625ed496f0dc",
                             TwoFactorEnabled = false,
                             UserName = "ida@hauge.com",
                             WorkspaceId = 1
@@ -251,17 +255,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "E8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "eb688b61-df0d-4306-a2f6-e08b108080f0",
+                            ConcurrencyStamp = "8f70ae9f-3575-40a2-b7de-be59afeec51b",
                             Email = "hadi@alanezy.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Hadi Alanezy",
                             NormalizedEmail = "HADI@ALANEZY.COM",
                             NormalizedUserName = "HADI@ALANEZY.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAEDNwG5zbJpMlXihstNtXMkxEuWEmjim/4mGQUo7d8kkf7qcg6DASJTdRJr0TX8c7Sw==",
+                            PasswordHash = "AQAAAAEAACcQAAAAECSKcOnvUvZxf+8KHV9riJ015Z/hjbXLxKxBrdqJsoxnDWGgmeEufoAvHVgNv2Ft2g==",
                             PhoneNumber = "+47 464 64 646",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "42589fe2-3998-494c-947f-3022a5a00ba8",
+                            Role = 0,
+                            SecurityStamp = "ace78ba4-b8bf-41ee-a7ed-58afe7232613",
                             TwoFactorEnabled = false,
                             UserName = "hadi@alanezy.com",
                             WorkspaceId = 1
@@ -270,17 +275,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "D8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "e35080bc-b104-4f06-9dea-da98ad99b914",
+                            ConcurrencyStamp = "62a1048a-a215-43fc-9d68-97fbe90d92f0",
                             Email = "johanne@stemre.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Johanne Stemre",
                             NormalizedEmail = "JOHANNE@STEMRE.COM",
                             NormalizedUserName = "JOHANNE@STEMRE.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAELw9V3hhAgVF/GxXgWcH/38ilXhMCxl1LBnmSUx2JgabiNqCMF4E5oLQAlQFEwzmpQ==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEBZL2dhMgTIz+SrbQ1qc7pNSv4TVnZRBAuzbm1hi4y64oLiaZqW3PS4Ws5ecqBdCtQ==",
                             PhoneNumber = "+47 929 29 292",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "26badf20-28e9-47f6-b263-7c764efe0ebb",
+                            Role = 0,
+                            SecurityStamp = "0fa1637d-a623-46ec-8a88-08b344503704",
                             TwoFactorEnabled = false,
                             UserName = "johanne@stemre.com",
                             WorkspaceId = 1
@@ -303,6 +309,9 @@ namespace WorkAround.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
                     b.Property<int>("WorkspaceId")
                         .HasColumnType("int");
 
@@ -320,6 +329,7 @@ namespace WorkAround.Migrations
                             Id = 1,
                             EndDate = new DateTime(2021, 9, 20, 16, 0, 0, 0, DateTimeKind.Unspecified),
                             StartDate = new DateTime(2021, 9, 20, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Type = 0,
                             WorkspaceId = 1
                         },
                         new
@@ -327,6 +337,7 @@ namespace WorkAround.Migrations
                             Id = 2,
                             EndDate = new DateTime(2021, 9, 20, 23, 0, 0, 0, DateTimeKind.Unspecified),
                             StartDate = new DateTime(2021, 9, 20, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            Type = 0,
                             WorkspaceId = 1
                         },
                         new
@@ -334,6 +345,7 @@ namespace WorkAround.Migrations
                             Id = 3,
                             EndDate = new DateTime(2021, 9, 21, 20, 0, 0, 0, DateTimeKind.Unspecified),
                             StartDate = new DateTime(2021, 9, 21, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Type = 0,
                             WorkspaceId = 1
                         },
                         new
@@ -341,6 +353,7 @@ namespace WorkAround.Migrations
                             Id = 4,
                             EndDate = new DateTime(2021, 9, 22, 16, 0, 0, 0, DateTimeKind.Unspecified),
                             StartDate = new DateTime(2021, 9, 22, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Type = 0,
                             WorkspaceId = 1
                         });
                 });
