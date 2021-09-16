@@ -1,26 +1,31 @@
 ﻿@model IEnumerable<WorkAround.Models.Shift>
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Employee> SignInManager
+@inject UserManager<Employee> UserManager
 
 @{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="container-sm">
-    <h3>Ledige vakter |<small class="text-muted"> Rema 1000 Hasle</small></h3>
-    
-    <div class="toast-container">
-        <div id="shift-taken-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="1000000">
-            <div class="toast-header">
-                <img src="..." class="rounded me-2" alt="...">
-                <strong class="me-auto">Du har tatt en vakt!</strong>
-                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-            <div class="toast-body">
-                Vakten finner du under din profil.
+@if (SignInManager.IsSignedIn(User))
+{
+    <div class="container-sm">
+        <h3>Ledige vakter |<small class="text-muted"> Rema 1000 Hasle</small></h3>
+
+        <div class="toast-container">
+            <div id="shift-taken-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="1000000">
+                <div class="toast-header">
+                    <img src="..." class="rounded me-2" alt="...">
+                    <strong class="me-auto">Du har tatt en vakt!</strong>
+                    <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body">
+                    Vakten finner du under din profil.
+                </div>
             </div>
         </div>
-    </div>
 
-    @foreach (var item in Model)
+        @foreach (var item in Model)
         {
             <div class="col">
                 <div class="card" style="width: 18rem; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
@@ -32,7 +37,7 @@
                             @item.StartDate.ToString("HH:mm") -
                             @item.EndDate.ToString("HH:mm")
                         </div>
-                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">                            
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                             <form asp-action="TakeShift" asp-route-id="@item.Id">
                                 <button id="take-shift-btn" class="btn btn-primary me-md-2" type="submit">TA VAKT</button>
                             </form>
@@ -41,4 +46,12 @@
                 </div>
             </div>
         }
-</div>
+    </div>
+}
+else
+{
+    <div class="container-sm" style="justify-content: center">
+        <p>Hei</p>
+    </div>
+        }
+
