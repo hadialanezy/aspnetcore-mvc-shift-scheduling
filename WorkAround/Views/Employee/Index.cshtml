@@ -19,7 +19,7 @@
                     <h5 class="card-title">@Html.DisplayFor( model => model.User.Name)</h5>
                     <p class="card-text">
                         <div><a href="#">@Html.DisplayFor(model => model.User.Email)</a></div>
-                        <div>@Html.DisplayFor(model => model.User.PhoneNumber)</div>
+                        <div><a href="tel:@Model.User.PhoneNumber">@Html.DisplayFor(model => model.User.PhoneNumber)</a></div>
                     </p>
                 </div>
             </div>
