@@ -5,7 +5,6 @@ namespace WorkAround.Models
 {
     public enum RoleType {
         Låseansvarlig,
-        Post,
         Lager,
         Kasse,
         Kolonial,
