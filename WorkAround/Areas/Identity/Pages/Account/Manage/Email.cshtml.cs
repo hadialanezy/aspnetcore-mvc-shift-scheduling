@@ -32,6 +32,7 @@ namespace WorkAround.Areas.Identity.Pages.Account.Manage
 
         public string Username { get; set; }
 
+        [Display(Name = "E-postadresse")]
         public string Email { get; set; }
 
         public bool IsEmailConfirmed { get; set; }
@@ -46,7 +47,7 @@ namespace WorkAround.Areas.Identity.Pages.Account.Manage
         {
             [Required]
             [EmailAddress]
-            [Display(Name = "New email")]
+            [Display(Name = "Ny e-postadresse")]
             public string NewEmail { get; set; }
         }
 
@@ -68,7 +69,7 @@ namespace WorkAround.Areas.Identity.Pages.Account.Manage
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
+                return NotFound($"Finner ingen bruker med ID '{_userManager.GetUserId(User)}'.");
             }
 
             await LoadAsync(user);
@@ -80,7 +81,7 @@ namespace WorkAround.Areas.Identity.Pages.Account.Manage
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
+                return NotFound($"Finner ingen bruker med ID '{_userManager.GetUserId(User)}'.");
             }
 
             if (!ModelState.IsValid)
@@ -102,14 +103,14 @@ namespace WorkAround.Areas.Identity.Pages.Account.Manage
                     protocol: Request.Scheme);
                 await _emailSender.SendEmailAsync(
                     Input.NewEmail,
-                    "Confirm your email",
-                    $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                    "Bekreft e-postadressen din",
+                    $"<a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>Klikk her</a> for å bekrefte kontoen din.");
 
-                StatusMessage = "Confirmation link to change email sent. Please check your email.";
+                StatusMessage = "Vi har sendt deg en e-post med en lenke for å bekrefte kontoen. Se etter den i innboksen din.";
                 return RedirectToPage();
             }
 
-            StatusMessage = "Your email is unchanged.";
+            StatusMessage = "E-postadressen din ble ikke endret.";
             return RedirectToPage();
         }
 
@@ -118,7 +119,7 @@ namespace WorkAround.Areas.Identity.Pages.Account.Manage
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return NotFound($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
+                return NotFound($"Finner ingen bruker med ID '{_userManager.GetUserId(User)}'.");
             }
 
             if (!ModelState.IsValid)
@@ -138,10 +139,10 @@ namespace WorkAround.Areas.Identity.Pages.Account.Manage
                 protocol: Request.Scheme);
             await _emailSender.SendEmailAsync(
                 email,
-                "Confirm your email",
-                $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                "Bekreft e-postadressen din",
+                $"<a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>Klikk her</a> for å bekrefte kontoen din.");
 
-            StatusMessage = "Verification email sent. Please check your email.";
+            StatusMessage = "Vi har sendt deg en e-post med en lenke for å bekrefte kontoen. Se etter den i innboksen din.";
             return RedirectToPage();
         }
     }
