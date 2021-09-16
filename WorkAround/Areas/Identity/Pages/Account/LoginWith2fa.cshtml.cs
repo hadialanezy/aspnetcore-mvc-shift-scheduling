@@ -13,12 +13,12 @@ using WorkAround.Models;
 namespace WorkAround.Areas.Identity.Pages.Account
 {
     [AllowAnonymous]
-    public class LoginWith2FaModel : PageModel
+    public class LoginWith2faModel : PageModel
     {
         private readonly SignInManager<Employee> _signInManager;
-        private readonly ILogger<LoginWith2FaModel> _logger;
+        private readonly ILogger<LoginWith2faModel> _logger;
 
-        public LoginWith2FaModel(SignInManager<Employee> signInManager, ILogger<LoginWith2FaModel> logger)
+        public LoginWith2faModel(SignInManager<Employee> signInManager, ILogger<LoginWith2faModel> logger)
         {
             _signInManager = signInManager;
             _logger = logger;
