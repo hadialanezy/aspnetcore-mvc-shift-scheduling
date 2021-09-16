@@ -33,6 +33,7 @@ namespace WorkAround.Areas.Identity.Pages.Account
         {
             [Required]
             [EmailAddress]
+            [Display(Name = "E-postadresse")]
             public string Email { get; set; }
         }
 
