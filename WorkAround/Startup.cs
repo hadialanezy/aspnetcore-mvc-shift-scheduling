@@ -35,7 +35,17 @@ namespace WorkAround
 
             services.AddDefaultIdentity<Employee>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
+
+            services.AddAuthentication()
+                .AddGoogle(opts =>
+                {
+                    opts.ClientId = "11920980241-84mg711hgs5clpk1b11d9bqpkb0srm75.apps.googleusercontent.com";
+                    opts.ClientSecret = "k9SVMw0JLRPg6uZM0_992DOp";
+                    opts.SignInScheme = IdentityConstants.ExternalScheme;
+                });
+
             services.AddControllersWithViews();
+
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
