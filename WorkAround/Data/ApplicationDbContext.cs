@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Identity;
+using WorkAround.Features.Calendar;
 using WorkAround.Models;
 
 namespace WorkAround.Data
@@ -12,6 +13,7 @@ namespace WorkAround.Data
         public DbSet<Employee> Employee { get; set; }
         public DbSet<Workspace> Workspace { get; set; }
         public DbSet<Shift> Shift { get; set; }
+        public DbSet<CalendarEvent> CalendarEvent { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options) { }
