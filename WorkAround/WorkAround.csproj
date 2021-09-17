@@ -26,7 +26,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Update="Credentials.json">
+    <Content Update="credential.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="credentials.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
