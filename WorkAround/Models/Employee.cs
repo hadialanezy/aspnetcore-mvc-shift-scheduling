@@ -5,10 +5,8 @@ namespace WorkAround.Models
 {
     public enum RoleType {
         Låseansvarlig,
-        Lager,
         Kasse,
         Kolonial,
-        Ferskvare
     }
     
     public class Employee : IdentityUser
