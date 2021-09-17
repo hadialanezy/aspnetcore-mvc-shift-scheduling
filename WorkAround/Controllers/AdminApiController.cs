@@ -120,6 +120,8 @@ namespace WorkAround.Controllers
         [ProducesDefaultResponseType]
         public async Task<ActionResult> CreateEmployee(CreateEmployeeRequest employee)
         {
+            var defaultPassword =
+                "AQAAAAEAACcQAAAAEBZL2dhMgTIz + SrbQ1qc7pNSv4TVnZRBAuzbm1hi4y64oLiaZqW3PS4Ws5ecqBdCtQ ==";
             var newEmployee = new Employee
             {
                 Name = employee.Name,
@@ -131,7 +133,7 @@ namespace WorkAround.Controllers
                 EmailConfirmed = employee.EmailConfirmed,
                 NormalizedEmail = employee.Email.ToUpper(),
                 PhoneNumber = employee.PhoneNumber,
-                PasswordHash = "AQAAAAEAACcQAAAAEBZL2dhMgTIz + SrbQ1qc7pNSv4TVnZRBAuzbm1hi4y64oLiaZqW3PS4Ws5ecqBdCtQ =="
+                PasswordHash = defaultPassword
             };
             await _context.Employee.AddAsync(newEmployee);
             await _context.SaveChangesAsync();
@@ -139,14 +141,24 @@ namespace WorkAround.Controllers
         }
 
         // 
-        // PUT adminApi/employee
+        // PUT adminApi/employee/id
         [HttpPut]
-        [Route(("employee"))]
+        [Route(("employee/{id}"))]
         [ProducesDefaultResponseType]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<Employee>> EditEmployee(Employee employee)
+        public async Task<ActionResult<Employee>> EditEmployee(string id, UpdateEmployeeRequest updatedEmployee)
         {
+
+            var employee = await _context.Employee.FindAsync(id);
+            if (employee == null) {
+                return NotFound();
+            }
+
+            employee.Name = updatedEmployee.Name;
+            employee.WorkspaceId = updatedEmployee.WorkspaceId;
+            employee.Role = updatedEmployee.Role;
+            
             try {
                 _context.Employee.Update(employee);
                 await _context.SaveChangesAsync();
@@ -156,7 +168,7 @@ namespace WorkAround.Controllers
             return Ok(employee);
         }
 
-        // DELETE adminApi/employee/1
+        // DELETE adminApi/employee/id
         [HttpDelete]
         [ProducesDefaultResponseType]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
