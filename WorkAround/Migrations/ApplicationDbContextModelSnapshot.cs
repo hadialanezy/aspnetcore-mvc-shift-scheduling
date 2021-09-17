@@ -154,6 +154,41 @@ namespace WorkAround.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
+            modelBuilder.Entity("WorkAround.Features.Calendar.CalendarEvent", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EmployeeId1")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("EndTime")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Organizer")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("StartTime")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Summary")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmployeeId1");
+
+                    b.ToTable("CalendarEvent");
+                });
+
             modelBuilder.Entity("WorkAround.Models.Employee", b =>
                 {
                     b.Property<string>("Id")
@@ -235,18 +270,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "C8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "d0909e15-92b5-44ce-b824-93adf9574d34",
+                            ConcurrencyStamp = "cafaa8ca-5a01-4c79-a72e-90bed0505f94",
                             Email = "ida@hauge.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Ida Hauge",
                             NormalizedEmail = "IDA@HAUGE.COM",
                             NormalizedUserName = "IDA@HAUGE.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAEPZORLFKsvFwgX7OOnTXBA/hFUcUgxaQ94nTRpj+CrJKuILCxXxBHSIKfyTupH8h7w==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEGGpuyPRxtLP5jYNA12fW2agtSKuXc4XPi+ugMbfecfBdNyvV1V7LuRQYLxI2JJvvA==",
                             PhoneNumber = "+47 989 89 898",
                             PhoneNumberConfirmed = false,
                             Role = 0,
-                            SecurityStamp = "264ed007-761d-4a6d-a160-ffad0a7528f4",
+                            SecurityStamp = "1e229ee7-f6e8-45b9-9826-3194d48c5cd1",
                             TwoFactorEnabled = false,
                             UserName = "ida@hauge.com",
                             WorkspaceId = 1
@@ -255,18 +290,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "E8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "f66ecf48-33ed-44e0-9022-c8059e32ff39",
+                            ConcurrencyStamp = "598f1e40-3604-4387-9378-1f6fe03b922f",
                             Email = "hadi@alanezy.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Hadi Alanezy",
                             NormalizedEmail = "HADI@ALANEZY.COM",
                             NormalizedUserName = "HADI@ALANEZY.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAEKFpdDtSaeNDpn8l8It6G6JHibTds1wKpW1bLJG3l93DW7vvAEw8p24dCIVtyPRt7A==",
+                            PasswordHash = "AQAAAAEAACcQAAAAECGtmFuLs1VH+ON8a28spgPYXqXucBInHqUqg6HP1tJjHddQEv/3tPmchMBcUsmKpA==",
                             PhoneNumber = "+47 464 64 646",
                             PhoneNumberConfirmed = false,
                             Role = 0,
-                            SecurityStamp = "d4672af0-c231-41af-b657-34f58dce5f33",
+                            SecurityStamp = "71382b25-8074-412c-a3cc-12e8a6fbc42b",
                             TwoFactorEnabled = false,
                             UserName = "hadi@alanezy.com",
                             WorkspaceId = 1
@@ -275,18 +310,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "D8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "29318d95-fdca-4042-8d61-a5f80bf87194",
+                            ConcurrencyStamp = "fe85453c-53b9-4567-a5d6-a392291c3dcb",
                             Email = "johanne@stemre.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Johanne Stemre",
                             NormalizedEmail = "JOHANNE@STEMRE.COM",
                             NormalizedUserName = "JOHANNE@STEMRE.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAEBe4396CGmOZdVjkZKpssYLo05XnCuMEiwVZQ93O21ijHj9SfkyJjAGUwkzD+vwkBg==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEISt9Nph7Kh2dhRpzpjdl6d8E9go5wVOtFMxBKe8BlQJiJmy1pC5QkS/Fw4MB+BLzA==",
                             PhoneNumber = "+47 929 29 292",
                             PhoneNumberConfirmed = false,
                             Role = 0,
-                            SecurityStamp = "c38fc6f8-7be8-4e08-b3be-58ddec67927c",
+                            SecurityStamp = "efe73b6a-6858-451d-bf38-bf679163be0c",
                             TwoFactorEnabled = false,
                             UserName = "johanne@stemre.com",
                             WorkspaceId = 1
@@ -330,36 +365,36 @@ namespace WorkAround.Migrations
                         new
                         {
                             Id = 1,
-                            EndDate = new DateTime(2021, 9, 20, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            EndDate = new DateTime(2021, 9, 27, 16, 0, 0, 0, DateTimeKind.Unspecified),
                             PreviouslyTaken = false,
-                            StartDate = new DateTime(2021, 9, 20, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartDate = new DateTime(2021, 9, 27, 8, 0, 0, 0, DateTimeKind.Unspecified),
                             Type = 0,
                             WorkspaceId = 1
                         },
                         new
                         {
                             Id = 2,
-                            EndDate = new DateTime(2021, 9, 20, 23, 0, 0, 0, DateTimeKind.Unspecified),
+                            EndDate = new DateTime(2021, 9, 27, 23, 0, 0, 0, DateTimeKind.Unspecified),
                             PreviouslyTaken = false,
-                            StartDate = new DateTime(2021, 9, 20, 16, 0, 0, 0, DateTimeKind.Unspecified),
-                            Type = 0,
+                            StartDate = new DateTime(2021, 9, 27, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Type = 2,
                             WorkspaceId = 1
                         },
                         new
                         {
                             Id = 3,
-                            EndDate = new DateTime(2021, 9, 21, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            EndDate = new DateTime(2021, 9, 28, 20, 0, 0, 0, DateTimeKind.Unspecified),
                             PreviouslyTaken = false,
-                            StartDate = new DateTime(2021, 9, 21, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            Type = 0,
+                            StartDate = new DateTime(2021, 9, 28, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Type = 1,
                             WorkspaceId = 1
                         },
                         new
                         {
                             Id = 4,
-                            EndDate = new DateTime(2021, 9, 22, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            EndDate = new DateTime(2021, 9, 30, 16, 0, 0, 0, DateTimeKind.Unspecified),
                             PreviouslyTaken = false,
-                            StartDate = new DateTime(2021, 9, 22, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartDate = new DateTime(2021, 9, 30, 8, 0, 0, 0, DateTimeKind.Unspecified),
                             Type = 0,
                             WorkspaceId = 1
                         });
@@ -437,6 +472,15 @@ namespace WorkAround.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("WorkAround.Features.Calendar.CalendarEvent", b =>
+                {
+                    b.HasOne("WorkAround.Models.Employee", "Employee")
+                        .WithMany()
+                        .HasForeignKey("EmployeeId1");
+
+                    b.Navigation("Employee");
                 });
 
             modelBuilder.Entity("WorkAround.Models.Employee", b =>
