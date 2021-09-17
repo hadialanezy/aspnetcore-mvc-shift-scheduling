@@ -13,6 +13,7 @@ namespace WorkAround.Controllers
     public class EmployeeIndexViewModel
     {
         public Employee User { get; set; }
+        public Workspace Workspace { get; set; }
         public IEnumerable<Shift> Shifts { get; set; }
 
     }
@@ -34,6 +35,7 @@ namespace WorkAround.Controllers
             var viewModel = new EmployeeIndexViewModel
             {
                 User = user,
+                Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
                 Shifts = await _context.Shift.Where(s => s.Employee.Id == user.Id && s.StartDate.Date >= DateTime.Today)
                     .Include(s => s.Workspace)
                     .OrderBy(s => s.StartDate)
