@@ -83,28 +83,33 @@ namespace WorkAround.Data
                 new Shift()
                 {
                     Id = 1,
-                    StartDate = new DateTime(2021, 09, 20, 8, 0, 0), EndDate = new DateTime(2021, 09, 20, 16, 0, 0),
+                    Type = ShiftType.Tidligvakt,
+                    StartDate = new DateTime(2021, 09, 27, 8, 0, 0), 
+                    EndDate = new DateTime(2021, 09, 27, 16, 0, 0),
                     WorkspaceId = 1
                 },
                 new Shift()
                 {
                     Id = 2,
-                    StartDate = new DateTime(2021, 09, 20, 16, 0, 0),
-                    EndDate = new DateTime(2021, 09, 20, 23, 0, 0),
+                    Type = ShiftType.Senvakt,
+                    StartDate = new DateTime(2021, 09, 27, 15, 0, 0),
+                    EndDate = new DateTime(2021, 09, 27, 23, 0, 0),
                     WorkspaceId = 1
                 },
                 new Shift()
                 {
                     Id = 3,
-                    StartDate = new DateTime(2021, 09, 21, 12, 0, 0),
-                    EndDate = new DateTime(2021, 09, 21, 20, 0, 0),
+                    Type = ShiftType.Mellomvakt,
+                    StartDate = new DateTime(2021, 09, 28, 12, 0, 0),
+                    EndDate = new DateTime(2021, 09, 28, 20, 0, 0),
                     WorkspaceId = 1
                 },
                 new Shift()
                 {
                     Id = 4,
-                    StartDate = new DateTime(2021, 09, 22, 8, 0, 0),
-                    EndDate = new DateTime(2021, 09, 22, 16, 0, 0),
+                    Type = ShiftType.Tidligvakt,
+                    StartDate = new DateTime(2021, 09, 30, 8, 0, 0),
+                    EndDate = new DateTime(2021, 09, 30, 16, 0, 0),
                     WorkspaceId = 1
                 });
             base.OnModelCreating(modelbuilder);

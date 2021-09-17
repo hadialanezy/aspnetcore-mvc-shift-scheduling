@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
@@ -12,7 +13,9 @@ namespace WorkAround.Controllers
     public class EmployeeIndexViewModel
     {
         public Employee User { get; set; }
+        public Workspace Workspace { get; set; }
         public IEnumerable<Shift> Shifts { get; set; }
+
     }
     public class EmployeeController : Controller
     {
@@ -32,7 +35,8 @@ namespace WorkAround.Controllers
             var viewModel = new EmployeeIndexViewModel
             {
                 User = user,
-                Shifts = await _context.Shift.Where(s => s.Employee.Id == user.Id)
+                Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
+                Shifts = await _context.Shift.Where(s => s.Employee.Id == user.Id && s.StartDate.Date >= DateTime.Today)
                     .Include(s => s.Workspace)
                     .OrderBy(s => s.StartDate)
                     .ToListAsync()
@@ -63,6 +67,18 @@ namespace WorkAround.Controllers
 
             return View(employee);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> SwapShift(int id)
+        {
+            var user = await _userManager.GetUserAsync(HttpContext.User);
+            var shift = await _context.Shift.FindAsync(id);
+            shift.SwapShift(user.Id);
+            _context.Update(shift);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
 
         // POST: EmployeeController/Edit/5
         [HttpPost]

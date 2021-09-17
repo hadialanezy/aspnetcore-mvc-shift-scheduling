@@ -5,7 +5,7 @@
 }
 
 <div class="container-sm">
-    <h3>Mine Vakter |<small class="text-muted"> @Html.DisplayFor(model => model.User.Workspace.Name)</small></h3>
+    <h3>Mine Vakter |<small class="text-muted"> @Html.DisplayFor(model => model.Workspace.Name)</small></h3>
     <div class="card mb-3" style="max-width: 540px;">
         <div class="row g-0">
             <div class="col-md-4">
@@ -30,12 +30,17 @@
     {
         <div class="card" style="width: 18rem; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
             <div class="card-body">
-                <h5 class="card-title">VAKT</h5>
+                <h5 class="card-title">@item.Type</h5>
                 <h6 class="card-subtitle mb-2 text-muted">@item.Workspace.Name</h6>
                 <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
                 <div class="card-text">
                     @item.StartDate.ToString("HH:mm") -
                     @item.EndDate.ToString("HH:mm")
+                </div>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <form asp-controller="Employee" asp-action="SwapShift" asp-route-id="@item.Id">
+                        <button id="swap-shift-btn" class="btn btn-primary me-md-2" type="submit">BYTT VAKT</button>
+                    </form>
                 </div>
             </div>
         </div>
