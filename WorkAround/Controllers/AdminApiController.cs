@@ -32,6 +32,14 @@ namespace WorkAround.Controllers
             return Ok(await _context.Shift.ToListAsync());
         }
 
+        // GET: adminApi/shift/workspace/1
+        [HttpGet]
+        [Route("shift/workspace/{workspaceId:int}")]
+        public async Task<ActionResult<IEnumerable<Shift>>> GetShiftsFromWorkspace(int workspaceId)
+        {
+            return Ok(await _context.Shift.Where(s => s.WorkspaceId == workspaceId).ToListAsync());
+        }
+
         // GET adminApi/shift/1
         [HttpGet]
         [Route(("shift/{id:int}"))]
