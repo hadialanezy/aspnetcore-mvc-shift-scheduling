@@ -14,6 +14,7 @@ namespace WorkAround.Controllers
     {
         public Employee User { get; set; }
         public IEnumerable<Shift> Shifts { get; set; }
+
     }
     public class EmployeeController : Controller
     {
@@ -64,6 +65,18 @@ namespace WorkAround.Controllers
 
             return View(employee);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> SwapShift(int id)
+        {
+            var user = await _userManager.GetUserAsync(HttpContext.User);
+            var shift = await _context.Shift.FindAsync(id);
+            shift.SwapShift(user.Id);
+            _context.Update(shift);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
 
         // POST: EmployeeController/Edit/5
         [HttpPost]

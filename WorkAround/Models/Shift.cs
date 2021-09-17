@@ -32,10 +32,16 @@ namespace WorkAround.Models
 
         public string EmployeeId { get; set; }
         public Employee Employee { get; set; }
+        public bool PreviouslyTaken { get; set; } = false;
 
         public void TakeShift(string employeeId)
         {
             EmployeeId = employeeId;
+        }
+        public void SwapShift(string employeeId)
+        {
+            EmployeeId = null;
+            PreviouslyTaken = true;
         }
     }
 }
