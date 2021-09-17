@@ -103,7 +103,7 @@ namespace WorkAround.Controllers
             return Ok(await _context.Employee.Where(e => e.WorkspaceId == workspaceId).ToListAsync());
         }
 
-        // GET adminApi/employee/
+        // GET adminApi/employee/id
         [HttpGet]
         [Route(("employee/{id}"))]
         public async Task<ActionResult<Employee>> GetOneEmployee(string id)
