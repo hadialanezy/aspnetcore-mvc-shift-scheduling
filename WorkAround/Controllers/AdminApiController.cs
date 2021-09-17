@@ -32,6 +32,14 @@ namespace WorkAround.Controllers
             return Ok(await _context.Shift.ToListAsync());
         }
 
+        // GET: adminApi/shift/workspace/1
+        [HttpGet]
+        [Route("shift/workspace/{workspaceId:int}")]
+        public async Task<ActionResult<IEnumerable<Shift>>> GetShiftsFromWorkspace(int workspaceId)
+        {
+            return Ok(await _context.Shift.Where(s => s.WorkspaceId == workspaceId).ToListAsync());
+        }
+
         // GET adminApi/shift/1
         [HttpGet]
         [Route(("shift/{id:int}"))]
@@ -61,14 +69,13 @@ namespace WorkAround.Controllers
         public async Task<ActionResult<Shift>> EditShift(Shift shift)
         {
             try {
-                _context.Update(shift);
+                _context.Shift.Update(shift);
                 await _context.SaveChangesAsync();
             } catch {
                 return NotFound();
             }
             return Ok(shift);
         }
-
 
         // DELETE adminApi/shift/1
         [HttpDelete]
@@ -83,6 +90,70 @@ namespace WorkAround.Controllers
                 return NotFound();
             }
             _context.Shift.Remove(shift);
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+
+
+        // GET: adminApi/employee/1
+        [HttpGet]
+        [Route("employee/{workspaceId:int}")]
+        public async Task<ActionResult<IEnumerable<Employee>>> GetEmployees(int workspaceId)
+        {
+            return Ok(await _context.Employee.Where(e => e.WorkspaceId == workspaceId).ToListAsync());
+        }
+
+        // GET adminApi/employee/
+        [HttpGet]
+        [Route(("employee/{id}"))]
+        public async Task<ActionResult<Employee>> GetOneEmployee(string id)
+        {
+            return Ok(await _context.Employee.FindAsync(id));
+        }
+
+        // POST adminApi/employee
+        [HttpPost]
+        [Route(("employee"))]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesDefaultResponseType]
+        public async Task<ActionResult> CreateEmployee(Employee employee)
+        {
+            await _context.Employee.AddAsync(employee);
+            await _context.SaveChangesAsync();
+            return Ok(employee);
+        }
+
+        // 
+        // PUT adminApi/employee
+        [HttpPut]
+        [Route(("employee"))]
+        [ProducesDefaultResponseType]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult<Employee>> EditEmployee(Employee employee)
+        {
+            try {
+                _context.Employee.Update(employee);
+                await _context.SaveChangesAsync();
+            } catch {
+                return NotFound();
+            }
+            return Ok(employee);
+        }
+
+        // DELETE adminApi/employee/1
+        [HttpDelete]
+        [ProducesDefaultResponseType]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [Route("employee/{id}")]
+        public async Task<ActionResult> DeleteEmployee(string id)
+        {
+            var employee = await _context.Employee.FindAsync(id);
+            if (employee == null) {
+                return NotFound();
+            }
+            _context.Employee.Remove(employee);
             await _context.SaveChangesAsync();
             return NoContent();
         }

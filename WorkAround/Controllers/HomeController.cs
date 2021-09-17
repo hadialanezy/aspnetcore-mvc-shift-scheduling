@@ -28,7 +28,7 @@ namespace WorkAround.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Shift.Where(s => s.WorkspaceId == 1 && s.EmployeeId == null).ToListAsync());
+            return View(await _context.Shift.Where(s => s.WorkspaceId == 1 && s.EmployeeId == null && s.StartDate.Date >= DateTime.Today).ToListAsync());
         }
 
         [HttpPost]
