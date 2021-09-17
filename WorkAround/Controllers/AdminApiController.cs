@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using WorkAround.Controllers.Requests;
 using WorkAround.Data;
 using WorkAround.Models;
 
@@ -116,11 +118,24 @@ namespace WorkAround.Controllers
         [Route(("employee"))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult> CreateEmployee(Employee employee)
+        public async Task<ActionResult> CreateEmployee(CreateEmployeeRequest employee)
         {
-            await _context.Employee.AddAsync(employee);
+            var newEmployee = new Employee
+            {
+                Name = employee.Name,
+                UserName = employee.Email,
+                NormalizedUserName = employee.Email.ToUpper(),
+                WorkspaceId = employee.WorkspaceId,
+                Role = employee.Role,
+                Email = employee.Email,
+                EmailConfirmed = employee.EmailConfirmed,
+                NormalizedEmail = employee.Email.ToUpper(),
+                PhoneNumber = employee.PhoneNumber,
+                PasswordHash = "AQAAAAEAACcQAAAAEBZL2dhMgTIz + SrbQ1qc7pNSv4TVnZRBAuzbm1hi4y64oLiaZqW3PS4Ws5ecqBdCtQ =="
+            };
+            await _context.Employee.AddAsync(newEmployee);
             await _context.SaveChangesAsync();
-            return Ok(employee);
+            return Ok(newEmployee);
         }
 
         // 
