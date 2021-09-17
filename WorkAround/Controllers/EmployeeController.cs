@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
@@ -32,7 +33,7 @@ namespace WorkAround.Controllers
             var viewModel = new EmployeeIndexViewModel
             {
                 User = user,
-                Shifts = await _context.Shift.Where(s => s.Employee.Id == user.Id)
+                Shifts = await _context.Shift.Where(s => s.Employee.Id == user.Id && s.StartDate.Date >= DateTime.Today)
                     .Include(s => s.Workspace)
                     .OrderBy(s => s.StartDate)
                     .ToListAsync()
