@@ -13,10 +13,10 @@
         <tr>
             <th>Event Title</th>
         </tr>
-        @foreach (var item in ViewBag.EventList as List<WorkAround.Features.Calendar.CalendarEvent>)
+        @foreach (var item in ViewBag.EventList)
         {
             <tr>
-                <td>@item.Summary</td>
+                <td>@item</td>
             </tr>
         }
         

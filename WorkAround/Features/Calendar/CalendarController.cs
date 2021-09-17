@@ -8,18 +8,21 @@ using Google.Apis.Calendar.v3;
 using Google.Apis.Calendar.v3.Data;
 using Google.Apis.Services;
 using Google.Apis.Util.Store;
+using System.Web;
 
 
 namespace WorkAround.Features.Calendar
 {
     public class CalendarController : Controller
     {
-        public List<CalendarEvent> GoogleEvents = new List<CalendarEvent>();
+        public List<string> GoogleEvents = new List<string>();
         static readonly string[] Scopes = { CalendarService.Scope.CalendarReadonly };
         static string ApplicationName = "Google Calendar API .NET Quickstart";
 
         public IActionResult Index()
         {
+            CalendarEvents();
+            ViewBag.EventList = GoogleEvents;
             return View();
         }
 
@@ -29,7 +32,7 @@ namespace WorkAround.Features.Calendar
             UserCredential credential;
 
             using (var stream =
-                new FileStream("Credentials.json", FileMode.Open, FileAccess.Read))
+                new FileStream("credential.json", FileMode.Open, FileAccess.Read))
             {
                 string credPath = "Token.json";
                 credential = GoogleWebAuthorizationBroker.AuthorizeAsync(
@@ -62,8 +65,7 @@ namespace WorkAround.Features.Calendar
             {
                 foreach (var eventItem in events.Items)
                 {
-                    var calendarEvent = new CalendarEvent();
-                    calendarEvent.Summary = eventItem.Summary;
+                    GoogleEvents.Add(eventItem.Summary);
                 }
             }
 
