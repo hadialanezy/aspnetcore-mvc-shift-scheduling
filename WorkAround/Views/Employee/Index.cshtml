@@ -37,6 +37,11 @@
                     @item.StartDate.ToString("HH:mm") -
                     @item.EndDate.ToString("HH:mm")
                 </div>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <form asp-controller="Employee" asp-action="SwapShift" asp-route-id="@item.Id">
+                        <button id="swap-shift-btn" class="btn btn-primary me-md-2" type="submit">BYTT VAKT</button>
+                    </form>
+                </div>
             </div>
         </div>
     }
