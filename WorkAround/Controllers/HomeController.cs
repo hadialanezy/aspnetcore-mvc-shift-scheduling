@@ -13,6 +13,13 @@ using WorkAround.Models;
 
 namespace WorkAround.Controllers
 {
+    public class WorkspaceIndexViewModel
+    {
+        public Workspace Workspace { get; set; }
+        public IEnumerable<Employee> Employees { get; set; }
+        public IEnumerable<Shift> Shifts { get; set; }
+
+    }
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -28,7 +35,21 @@ namespace WorkAround.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Shift.Where(s => s.WorkspaceId == 1 && s.EmployeeId == null && s.StartDate.Date >= DateTime.Today).ToListAsync());
+            try
+            {
+                var user = await _userManager.GetUserAsync(HttpContext.User);
+                var viewModel = new WorkspaceIndexViewModel {
+                    Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
+                    Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId && s.EmployeeId == null && s.StartDate.Date >= DateTime.Today).ToListAsync(),
+                    Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
+
+                };
+                return View(viewModel);
+            }
+            catch
+            {
+                return View();
+            }
         }
 
         [HttpPost]
