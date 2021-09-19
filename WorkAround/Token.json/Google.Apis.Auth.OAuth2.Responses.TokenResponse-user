@@ -1,9 +1,1 @@
-{
-  "access_token": "ya29.a0ARrdaM_QgdH0smId8uuZ6CSjpZrMikzkHX_KyeVAG8W2mR-lPV8nJALhU05vCjllQRUfqU9NsDed4GpnqerJ0xrA3gdnLu8IpDaj2LFfC1RldpDPeJxtRan0E-gsxmQNHrKiV7sTBbixOkI7I3CpgZIiwXJu",
-  "token_type": "Bearer",
-  "expires_in": 3599,
-  "refresh_token": "1//09GbtQg4zmC_6CgYIARAAGAkSNwF-L9Ir4ts02P1eAbI_VTRaj1-IHoZvUgxj-zyDTQODb4wbOtFbbTe_MtmourbCo68k0TusDBI",
-  "scope": "https://www.googleapis.com/auth/calendar.readonly",
-  "Issued": "2021-09-17T16:41:12.166+02:00",
-  "IssuedUtc": "2021-09-17T14:41:12.166Z"
-}
+{"access_token":"ya29.a0ARrdaM9qHvh00e4VA68keOsRlIPhHyj1q3oJd1uaplzD9yw297nMVt6sOpzKbdvMhb_HWIq4FJUT2WARvVvCbXCY4Wgiu1NmR-4LL2WQJY138kUt7YfDZo7bFV1Gk7DFsjyeQdRYuw4rd5mukPfd0Hd31GjL","token_type":"Bearer","expires_in":3599,"refresh_token":"1//09GbtQg4zmC_6CgYIARAAGAkSNwF-L9Ir4ts02P1eAbI_VTRaj1-IHoZvUgxj-zyDTQODb4wbOtFbbTe_MtmourbCo68k0TusDBI","scope":"https://www.googleapis.com/auth/calendar.readonly","Issued":"2021-09-17T17:35:48.786+02:00","IssuedUtc":"2021-09-17T15:35:48.786Z"}

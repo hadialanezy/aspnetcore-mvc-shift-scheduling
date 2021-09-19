@@ -15,7 +15,7 @@ namespace WorkAround.Features.Calendar
 {
     public class CalendarController : Controller
     {
-        public List<string> GoogleEvents = new List<string>();
+        public List<CalendarEvent> GoogleEvents = new List<CalendarEvent>();
         static readonly string[] Scopes = { CalendarService.Scope.CalendarReadonly };
         static string ApplicationName = "Google Calendar API .NET Quickstart";
 
@@ -65,7 +65,13 @@ namespace WorkAround.Features.Calendar
             {
                 foreach (var eventItem in events.Items)
                 {
-                    GoogleEvents.Add(eventItem.Summary);
+                    var calendarEvent = new CalendarEvent();
+                    calendarEvent.Summary = eventItem.Summary;
+                    calendarEvent.Organizer = eventItem.Organizer.Email;
+                    calendarEvent.Description = eventItem.Description;
+                    calendarEvent.StartTime = eventItem.Start.DateTime.ToString();
+                    calendarEvent.EndTime = eventItem.End.DateTime.ToString();
+                    GoogleEvents.Add(calendarEvent);
                 }
             }
 
