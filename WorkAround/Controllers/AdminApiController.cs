@@ -120,8 +120,10 @@ namespace WorkAround.Controllers
         [ProducesDefaultResponseType]
         public async Task<ActionResult> CreateEmployee(CreateEmployeeRequest employee)
         {
-            var defaultPassword =
-                "AQAAAAEAACcQAAAAEBZL2dhMgTIz + SrbQ1qc7pNSv4TVnZRBAuzbm1hi4y64oLiaZqW3PS4Ws5ecqBdCtQ ==";
+           
+            const string password = "Academy2!";
+            var ph = new PasswordHasher<Employee>(); 
+
             var newEmployee = new Employee
             {
                 Name = employee.Name,
@@ -132,9 +134,11 @@ namespace WorkAround.Controllers
                 Email = employee.Email,
                 EmailConfirmed = employee.EmailConfirmed,
                 NormalizedEmail = employee.Email.ToUpper(),
-                PhoneNumber = employee.PhoneNumber,
-                PasswordHash = defaultPassword
+                PhoneNumber = employee.PhoneNumber
             };
+            var hash = ph.HashPassword(newEmployee, password);
+            newEmployee.PasswordHash = hash;
+
             await _context.Employee.AddAsync(newEmployee);
             await _context.SaveChangesAsync();
             return Ok(newEmployee);
@@ -179,6 +183,14 @@ namespace WorkAround.Controllers
             var employee = await _context.Employee.FindAsync(id);
             if (employee == null) {
                 return NotFound();
+            }
+
+            var shifts = await _context.Shift.Where(s => s.EmployeeId == id).ToListAsync();
+            foreach (var shift in shifts)
+            {
+                shift.EmployeeId = null;
+                _context.Shift.Update(shift);
+                await _context.SaveChangesAsync();
             }
             _context.Employee.Remove(employee);
             await _context.SaveChangesAsync();
