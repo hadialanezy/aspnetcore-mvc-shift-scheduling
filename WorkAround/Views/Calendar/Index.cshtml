@@ -1,4 +1,6 @@
 ﻿@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<Employee> UserManager
 
 @{
     ViewData["Title"] = "Index";
@@ -27,6 +29,6 @@
                 <td>@item.EndTime</td>
             </tr>
         }
-        
+
     </table>
 }

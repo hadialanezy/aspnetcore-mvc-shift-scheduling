@@ -1,5 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
+using WorkAround.Features.Calendar;
 
 namespace WorkAround.Models
 {
@@ -20,5 +22,7 @@ namespace WorkAround.Models
         [Required(ErrorMessage = "Workspace Id is missing.")]
         public int WorkspaceId { get; set; }
         public Workspace Workspace { get; set; }
+        public List<Shift> Shifts { get; set; } = new();
+        public List<CalendarEvent> CalendarEvents { get; set; } = new();
     }
 }

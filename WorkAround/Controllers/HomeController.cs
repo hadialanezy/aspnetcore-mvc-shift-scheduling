@@ -37,7 +37,7 @@ namespace WorkAround.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var user = await _userManager.GetUserAsync(Microsoft.AspNetCore.Http.HttpContext.User);
+            var user = await _userManager.GetUserAsync(HttpContext.User);
                 var viewModel = new WorkspaceIndexViewModel() {
                     Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
                     Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId && s.EmployeeId == null && s.StartDate.Date >= DateTime.Today).ToListAsync(),

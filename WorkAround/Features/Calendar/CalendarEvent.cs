@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
 using WorkAround.Models;
 
 namespace WorkAround.Features.Calendar
@@ -21,8 +22,7 @@ namespace WorkAround.Features.Calendar
 
         public string EndTime { get; set; }
 
-        public int EmployeeId { get; set; }
-
+        public string EmployeeId { get; set; }
         public Employee Employee { get; set; }
 
     }

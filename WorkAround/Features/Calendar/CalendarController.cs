@@ -3,47 +3,50 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
+using System.Threading.Tasks;
 using Google.Apis.Auth.OAuth2;
 using Google.Apis.Calendar.v3;
 using Google.Apis.Calendar.v3.Data;
 using Google.Apis.Services;
 using Google.Apis.Util.Store;
 using System.Web;
+using Google.Apis.Auth.AspNetCore3;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using WorkAround.Data;
+using WorkAround.Models;
 
 
 namespace WorkAround.Features.Calendar
 {
     public class CalendarController : Controller
     {
-        public List<CalendarEvent> GoogleEvents = new List<CalendarEvent>();
         static readonly string[] Scopes = { CalendarService.Scope.CalendarReadonly };
         static string ApplicationName = "Google Calendar API .NET Quickstart";
+        private readonly UserManager<Employee> _userManager;
+        private readonly SignInManager<Employee> _signInManager;
+        private readonly ApplicationDbContext _context;
 
-        [Authorize]
-        public IActionResult Index()
+        public CalendarController(UserManager<Employee> userManager, ApplicationDbContext context, SignInManager<Employee> signInManager)
         {
-            CalendarEvents();
-            ViewBag.EventList = GoogleEvents;
+            _userManager = userManager;
+            _context = context;
+            _signInManager = signInManager;
+        }
+
+        //[Authorize]
+        public async Task<IActionResult> Index()
+        {
+            var user = await _userManager.GetUserAsync(HttpContext.User);
+            ViewBag.EventList = user.CalendarEvents;
             return View();
         }
 
-        [Obsolete]
-        public void CalendarEvents()
+        [GoogleScopedAuthorize(CalendarService.ScopeConstants.CalendarReadonly)]
+        //[Authorize]
+        public async Task<IActionResult> Google([FromServices] IGoogleAuthProvider auth)
         {
-            UserCredential credential;
-
-            using (var stream =
-                new FileStream("credential.json", FileMode.Open, FileAccess.Read))
-            {
-                string credPath = "Token.json";
-                credential = GoogleWebAuthorizationBroker.AuthorizeAsync(
-                    GoogleClientSecrets.Load(stream).Secrets,
-                    Scopes,
-                    "user",
-                    CancellationToken.None,
-                    new FileDataStore(credPath, true)).Result;
-            }
+            GoogleCredential credential = await auth.GetCredentialAsync();
 
             // Create Google Calendar API service.
             var service = new CalendarService(new BaseClientService.Initializer()
@@ -61,22 +64,76 @@ namespace WorkAround.Features.Calendar
             request.OrderBy = EventsResource.ListRequest.OrderByEnum.StartTime;
 
             // List events.
-            Events events = request.Execute();
-            Console.WriteLine("Upcoming events:");
+            var calendarEvents = new List<CalendarEvent>();
+            Events events = await request.ExecuteAsync();
+            //Console.WriteLine("Upcoming events:");
             if (events.Items != null && events.Items.Count > 0)
             {
                 foreach (var eventItem in events.Items)
                 {
-                    var calendarEvent = new CalendarEvent();
-                    calendarEvent.Summary = eventItem.Summary;
-                    calendarEvent.Organizer = eventItem.Organizer.Email;
-                    calendarEvent.Description = eventItem.Description;
-                    calendarEvent.StartTime = eventItem.Start.DateTime.ToString();
-                    calendarEvent.EndTime = eventItem.End.DateTime.ToString();
-                    GoogleEvents.Add(calendarEvent);
+                    var calendarEvent = new CalendarEvent
+                    {
+                        Summary = eventItem.Summary,
+                        Organizer = eventItem.Organizer.Email,
+                        Description = eventItem.Description,
+                        StartTime = eventItem.Start.DateTime.ToString(),
+                        EndTime = eventItem.End.DateTime.ToString()
+                    };
+                    calendarEvents.Add(calendarEvent);
                 }
             }
-
+            ViewBag.EventList = calendarEvents;
+            return View("Index");
         }
+
+        //[Obsolete]
+        //public void CalendarEvents(Employee employee)
+        //{
+        //    UserCredential credential;
+
+        //    using (var stream =
+        //        new FileStream("credential.json", FileMode.Open, FileAccess.Read))
+        //    {
+        //        string credPath = "Token.json";
+        //        credential = GoogleWebAuthorizationBroker.AuthorizeAsync(
+        //            GoogleClientSecrets.Load(stream).Secrets,
+        //            Scopes,
+        //            "user",
+        //            CancellationToken.None,
+        //            new FileDataStore(credPath, true)).Result;
+        //    }
+
+        //    // Create Google Calendar API service.
+        //    var service = new CalendarService(new BaseClientService.Initializer()
+        //    {
+        //        HttpClientInitializer = credential,
+        //        ApplicationName = ApplicationName,
+        //    });
+
+        //    // Define parameters of request.
+        //    EventsResource.ListRequest request = service.Events.List("primary");
+        //    request.TimeMin = DateTime.Now;
+        //    request.ShowDeleted = false;
+        //    request.SingleEvents = true;
+        //    request.MaxResults = 10;
+        //    request.OrderBy = EventsResource.ListRequest.OrderByEnum.StartTime;
+
+        //    // List events.
+        //    Events events = request.Execute();
+        //    Console.WriteLine("Upcoming events:");
+        //    if (events.Items != null && events.Items.Count > 0)
+        //    {
+        //        foreach (var eventItem in events.Items)
+        //        {
+        //            var calendarEvent = new CalendarEvent();
+        //            calendarEvent.Summary = eventItem.Summary;
+        //            calendarEvent.Organizer = eventItem.Organizer.Email;
+        //            calendarEvent.Description = eventItem.Description;
+        //            calendarEvent.StartTime = eventItem.Start.DateTime.ToString();
+        //            calendarEvent.EndTime = eventItem.End.DateTime.ToString();
+        //            employee.CalendarEvents.Add(calendarEvent);
+        //        }
+        //    }
+        //}
     }
 }
