@@ -20,10 +20,12 @@ namespace WorkAround.Controllers
     public class AdminApiController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<Employee> _userManager;
 
-        public AdminApiController(ApplicationDbContext context)
+        public AdminApiController(ApplicationDbContext context, UserManager<Employee> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: adminApi/shift
@@ -132,7 +134,7 @@ namespace WorkAround.Controllers
                 WorkspaceId = employee.WorkspaceId,
                 Role = employee.Role,
                 Email = employee.Email,
-                EmailConfirmed = employee.EmailConfirmed,
+                EmailConfirmed = true,
                 NormalizedEmail = employee.Email.ToUpper(),
                 PhoneNumber = employee.PhoneNumber
             };
