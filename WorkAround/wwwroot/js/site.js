@@ -2,12 +2,22 @@
 // for details on configuring this project to bundle and minify static web assets.
 
 // Write your JavaScript code.
-var toastTakeShift = document.getElementById('take-shift-btn')
+var takeShift = document.getElementById('take-shift-btn')
 var toastShiftTaken = document.getElementById('shift-taken-toast')
-if (toastTakeShift) {
-    toastTakeShift.addEventListener('click', function () {
-        var toast = new bootstrap.Toast(toastShiftTaken)
+if (takeShift) {
+    takeShift.addEventListener('click',
+        () => {
+            var toast = new bootstrap.Toast(toastShiftTaken)
 
-        toast.show()
-    })
+            toast.show();
+        });
 }
+
+var adminApiShiftUrl = "https://localhost:5001/adminApi/shift"
+if (takeShift) {
+    takeShift.addEventListener('click', () => {
+        
+
+    });
+}
+
