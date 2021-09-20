@@ -16,7 +16,7 @@
             </div>
             <div class="col-md-8">
                 <div class="card-body">
-                    <h5 class="card-title">@Html.DisplayFor( model => model.User.Name)</h5>
+                    <h5 class="card-title">@Html.DisplayFor(model => model.User.Name)</h5>
                     <p class="card-text">
                         <div><a href="#">@Html.DisplayFor(model => model.User.Email)</a></div>
                         <div><a href="tel:@Model.User.PhoneNumber">@Html.DisplayFor(model => model.User.PhoneNumber)</a></div>
@@ -26,8 +26,9 @@
         </div>
     </div>
 
-    @foreach (var item in Model.Shifts)
-    {
+    <div id="SwapShiftAlertPlaceholder"></div>
+
+    @foreach (var item in Model.Shifts) {
         <div class="card" style="width: 18rem; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
             <div class="card-body">
                 <h5 class="card-title">@item.Type</h5>
@@ -39,7 +40,11 @@
                 </div>
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                     <form asp-controller="Employee" asp-action="SwapShift" asp-route-id="@item.Id">
-                        <button id="swap-shift-btn" class="btn btn-primary me-md-2" type="submit">BYTT VAKT</button>
+                        @if (item.PreviouslyTaken) {
+                            <button id="swap-shift-btn" class="btn btn-secondary me-md-2" type="submit" disabled>VENTER</button>
+                        } else {
+                            <button id="swap-shift-btn" class="btn btn-primary me-md-2" type="submit">BYTT VAKT</button>
+                        }
                     </form>
                 </div>
             </div>

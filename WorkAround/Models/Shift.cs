@@ -37,10 +37,10 @@ namespace WorkAround.Models
         public void TakeShift(string employeeId)
         {
             EmployeeId = employeeId;
+            PreviouslyTaken = false;
         }
         public void SwapShift(string employeeId)
         {
-            EmployeeId = null;
             PreviouslyTaken = true;
         }
     }

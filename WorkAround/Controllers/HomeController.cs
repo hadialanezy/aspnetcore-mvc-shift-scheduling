@@ -40,7 +40,10 @@ namespace WorkAround.Controllers
             var user = await _userManager.GetUserAsync(HttpContext.User);
                 var viewModel = new WorkspaceIndexViewModel() {
                     Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
-                    Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId && s.EmployeeId == null && s.StartDate.Date >= DateTime.Today).ToListAsync(),
+                    Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId 
+                                                             && (s.EmployeeId == null || s.PreviouslyTaken) 
+                                                             && s.StartDate.Date >= DateTime.Today)
+                        .OrderBy(s => s.StartDate).ToListAsync(),
                     Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
                 };
             return View(viewModel);
