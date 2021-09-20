@@ -9,6 +9,7 @@ using Google.Apis.Calendar.v3.Data;
 using Google.Apis.Services;
 using Google.Apis.Util.Store;
 using System.Web;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace WorkAround.Features.Calendar
@@ -19,6 +20,7 @@ namespace WorkAround.Features.Calendar
         static readonly string[] Scopes = { CalendarService.Scope.CalendarReadonly };
         static string ApplicationName = "Google Calendar API .NET Quickstart";
 
+        [Authorize]
         public IActionResult Index()
         {
             CalendarEvents();
