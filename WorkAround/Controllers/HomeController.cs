@@ -8,6 +8,7 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WorkAround.Data;
 using WorkAround.Models;
@@ -20,6 +21,14 @@ namespace WorkAround.Controllers
         public IEnumerable<Employee> Employees { get; set; }
         public IEnumerable<Shift> Shifts { get; set; }
 
+    }
+
+    public class DetailsViewModel
+    {
+        public Shift Shift { get; set; }
+        public Workspace Workspace { get; set; }
+        public Employee Employee { get; set; }
+        
     }
     [Authorize]
     public class HomeController : Controller
@@ -42,10 +51,33 @@ namespace WorkAround.Controllers
                     Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
                     Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId 
                                                              && (s.EmployeeId == null || s.PreviouslyTaken) 
-                                                             && s.StartDate.Date >= DateTime.Today)
+                                                             && s.StartDate.Date > DateTime.Today)
                         .OrderBy(s => s.StartDate).ToListAsync(),
                     Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
                 };
+            return View(viewModel);
+        }
+
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) {
+                return NotFound();
+            }
+            var shift = await _context.Shift
+                .Include(s => s.Employee)
+                .Include(s => s.Workspace)
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (shift == null) {
+                return NotFound();
+            }
+
+            var viewModel = new DetailsViewModel
+            {
+                Workspace = shift.Workspace,
+                Employee = shift.Employee,
+                Shift = shift
+            };
+
             return View(viewModel);
         }
 
