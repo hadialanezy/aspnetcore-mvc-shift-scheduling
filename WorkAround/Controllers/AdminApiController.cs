@@ -122,7 +122,6 @@ namespace WorkAround.Controllers
         [ProducesDefaultResponseType]
         public async Task<ActionResult> CreateEmployee(CreateEmployeeRequest employee)
         {
-           
             const string password = "Academy2!";
             var ph = new PasswordHasher<Employee>(); 
 
@@ -134,7 +133,7 @@ namespace WorkAround.Controllers
                 WorkspaceId = employee.WorkspaceId,
                 Role = employee.Role,
                 Email = employee.Email,
-                EmailConfirmed = true,
+                EmailConfirmed = employee.EmailConfirmed,
                 NormalizedEmail = employee.Email.ToUpper(),
                 PhoneNumber = employee.PhoneNumber
             };
@@ -146,7 +145,6 @@ namespace WorkAround.Controllers
             return Ok(newEmployee);
         }
 
-        // 
         // PUT adminApi/employee/id
         [HttpPut]
         [Route(("employee/{id}"))]
