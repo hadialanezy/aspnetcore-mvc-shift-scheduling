@@ -5,7 +5,7 @@ VisualStudioVersion = 16.0.31624.102
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorkAround", "WorkAround\WorkAround.csproj", "{E24E5F6C-98E2-4B9B-8615-D80ED92C1491}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkAroundTests", "WorkAroundTests\WorkAroundTests.csproj", "{EF0F6196-9224-44A6-A1F9-A71005F2D56D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorkAroundTests", "WorkAroundTests\WorkAroundTests.csproj", "{EF0F6196-9224-44A6-A1F9-A71005F2D56D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

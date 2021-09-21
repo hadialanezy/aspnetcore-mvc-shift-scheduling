@@ -1,4 +1,10 @@
 ﻿@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<Employee> UserManager
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Schedule
+
+
 
 @{
     ViewData["Title"] = "Index";
@@ -6,6 +12,8 @@
 }
 
 <h1>Calendar</h1>
+<a class="nav-link text-dark" asp-area="" asp-controller="Calendar" asp-action="Google">Google</a>
+
 
 @if (ViewBag.EventList != null)
 {
@@ -27,6 +35,49 @@
                 <td>@item.EndTime</td>
             </tr>
         }
-        
     </table>
 }
+
+@(Html.EJS().Schedule("schedule")
+    .Height("550px")
+    .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.EventList as List<WorkAround.Features.Calendar.CalendarEvent>})
+    .SelectedDate(new DateTime(day: 21, month: 9, year: 2021))
+    .Render()
+    )
+
+@*<div className="control-section">
+    <div className="content-wrapper">
+    <ejs-schedule id="schedule" width="100%" height="650px" selectedDate="new DateTime(day: 21, month: 9, year: 2021)" dataBinding="onDataBinding">
+    <e-schedule-eventsettings dataSource="@ViewBag.EventList as List<WorkAround.Features.Calendar.CalendarEvent>"></e-schedule-eventsettings>
+    </ejs-schedule>
+    </div>
+    </div>
+    <script type="text/javascript">
+                 function onDataBinding(e) {
+                     var items = e.result.items;
+                     var scheduleData = [];
+                     if (items.length > 0) {
+                         for (var i = 0; i < items.length; i++) {
+                             var event = items[i];
+                             var when = event.start.dateTime;
+                             var start = event.start.dateTime;
+                             var end = event.end.dateTime;
+                             if (!when) {
+                                 when = event.start.date;
+                                 start = event.start.date;
+                                 end = event.end.date;
+                             }
+                             scheduleData.push({
+                                 Id: event.id,
+                                 Subject: event.summary,
+                                 StartTime: new Date(start),
+                                 EndTime: new Date(end),
+                                 IsAllDay: !event.start.dateTime
+                             });
+                         }
+                     }
+                     e.result = scheduleData;
+                 }
+    </script>*@
+
+
