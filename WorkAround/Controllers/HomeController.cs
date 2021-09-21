@@ -55,6 +55,7 @@ namespace WorkAround.Controllers
                         .OrderBy(s => s.StartDate).ToListAsync(),
                     Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
                 };
+
             return View(viewModel);
         }
 
@@ -86,10 +87,17 @@ namespace WorkAround.Controllers
         {
             var user = await _userManager.GetUserAsync(HttpContext.User);
             var shift = await _context.Shift.FindAsync(id);
-            shift.TakeShift(user.Id);
-            _context.Update(shift);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            if (shift.EmployeeId == null || shift.PreviouslyTaken)
+            {
+                shift.TakeShift(user.Id);
+                _context.Update(shift);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                return NotFound();
+            }
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
