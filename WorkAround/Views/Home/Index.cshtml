@@ -11,13 +11,13 @@
 @if (SignInManager.IsSignedIn(User))
 {
 <div class="container-sm">
-    <h3>Ledige vakter |<small class="text-muted"> <a asp-action="Calendar">Vis som kalender</a></small></h3>
+    <h3 style="text-align: center">Ledige vakter |<small class="text-muted"> <a asp-action="Calendar">Vis som kalender</a></small></h3>
 
     @foreach (var item in Model.Shifts) {
-        @if(item.PreviouslyTaken)
+        @if(DateTime.Today.AddDays(3) >= item.StartDate)
         {
             <div class="col">
-                <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 3px solid #3D5A80">
+                <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 3px solid #EE6C4D">
                     <div class="card-body">
                         <h5 class="card-title">@item.Type</h5>
                         <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
@@ -33,10 +33,10 @@
                 </div>
             </div>
         }
-        else if ((DateTime.Today.AddDays(3)) >= item.StartDate)
+        else if (item.PreviouslyTaken)
         {
             <div class="col">
-                <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 3px solid #EE6C4D ">
+                <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 3px solid #3D5A80 ">
                     <div class="card-body">
                         <h5 class="card-title">@item.Type</h5>
                         <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
