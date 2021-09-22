@@ -6,10 +6,12 @@
 </div>
 @(Html.EJS().Schedule("schedule")
     .Height("550px")
-    .Views(view => {
-                       view.Option(View.WorkWeek).WorkDays(ViewBag.workDays).Add();
+    .Views(view => {view.Option(View.WorkWeek).WorkDays(ViewBag.workDays).Add();
     })
     .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.appointments })
+    .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.appointments })
+    .StartHour("06:00")
+    .EndHour("24:00")
     .SelectedDate(new DateTime(2021, 9, 27))
     .Render()
     )

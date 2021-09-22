@@ -120,16 +120,12 @@ namespace WorkAround.Controllers
         {
             List<AppointmentData> appData = new List<AppointmentData>();
             var user = await _userManager.GetUserAsync(HttpContext.User);
-
-            var userData = new WorkspaceIndexViewModel() {
-                Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
-                Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId
-                                                         && (s.EmployeeId == null || s.PreviouslyTaken)
-                                                         && s.StartDate.Date > DateTime.Today)
-                    .OrderBy(s => s.StartDate).ToListAsync(),
-                Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
-            };
-            foreach (var shift in userData.Shifts)
+            var userShifts = _context.Shift.Where(s => s.EmployeeId == user.Id).Select(s => s.StartDate.Day);
+            List<Shift> shifts = new(await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId
+                                                                     && (s.EmployeeId == null || s.PreviouslyTaken)
+                                                                     && s.StartDate.Date > DateTime.Today
+                                                                     && !userShifts.Contains(s.StartDate.Day)).OrderBy(s => s.StartDate).ToListAsync());
+            foreach (var shift in shifts)
             {
                 appData.Add(new AppointmentData {
                     Id = shift.Id,
