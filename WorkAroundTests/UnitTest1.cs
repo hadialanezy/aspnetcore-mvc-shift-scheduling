@@ -49,9 +49,27 @@ namespace WorkAroundTests
                 WorkspaceId = 1
             };
 
-            var actionResult =await controller.CreateShift(shift);
+            var createShift =await controller.CreateShift(shift);
             var getShift =await controller.GetOneShift(1);
-            Assert.AreEqual(actionResult.Value,getShift.Value);
+            Assert.AreEqual(createShift.Value,getShift.Value);
+        }
+
+        [Test]
+        public async Task Test_DeleteShift()
+        {
+            var controller = new AdminApiController(_context);
+            var workspace = new Workspace() { Name = "Rema" };
+            _context.Workspace.Add(workspace);
+
+            var shift = new Shift() {
+                Type = ShiftType.Tidligvakt,
+                StartDate = new DateTime(2021, 09, 27, 8, 0, 0),
+                EndDate = new DateTime(2021, 09, 27, 16, 0, 0),
+                WorkspaceId = 1
+            };
+            await controller.CreateShift(shift);
+            var result = await controller.DeleteShift(1);
+            if (result is NoContentResult noContentResult) Assert.AreEqual(204, noContentResult.StatusCode);
         }
 
 
