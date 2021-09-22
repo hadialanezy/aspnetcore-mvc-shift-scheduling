@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -76,6 +77,7 @@ namespace WorkAround.Controllers
             shift.SwapShift(user.Id);
             _context.Update(shift);
             await _context.SaveChangesAsync();
+            Thread.Sleep(5000);
             return RedirectToAction(nameof(Index));
         }
 

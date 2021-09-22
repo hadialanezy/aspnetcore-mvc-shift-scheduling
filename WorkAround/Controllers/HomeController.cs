@@ -54,11 +54,13 @@ namespace WorkAround.Controllers
         public async Task<IActionResult> Index()
         {
             var user = await _userManager.GetUserAsync(HttpContext.User);
+            var userShifts = _context.Shift.Where(s => s.EmployeeId == user.Id).Select(s => s.StartDate.Day);
             var viewModel = new WorkspaceIndexViewModel() {
                     Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
                     Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId 
                                                              && (s.EmployeeId == null || s.PreviouslyTaken) 
-                                                             && s.StartDate.Date > DateTime.Today)
+                                                             && s.StartDate.Date > DateTime.Today
+                                                             && !userShifts.Contains(s.StartDate.Day))
                         .OrderBy(s => s.StartDate).ToListAsync(),
                     Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
                 };
