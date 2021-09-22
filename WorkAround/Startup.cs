@@ -54,11 +54,12 @@ namespace WorkAround
                 .AddCookie()
                 .AddGoogleOpenIdConnect(opts =>
                 {
-                    opts.ClientId = "11920980241-84mg711hgs5clpk1b11d9bqpkb0srm75.apps.googleusercontent.com";
-                    opts.ClientSecret = "k9SVMw0JLRPg6uZM0_992DOp";
+                    //opts.ClientId = "11920980241-84mg711hgs5clpk1b11d9bqpkb0srm75.apps.googleusercontent.com";
+                    //opts.ClientSecret = "k9SVMw0JLRPg6uZM0_992DOp";
                     //opts.GetClaimsFromUserInfoEndpoint = true;
-                    //opts.ClientId = Configuration.GetSection("GoogleAuth")["ClientId"];
-                    //opts.ClientSecret = Configuration.GetSection("GoogleAuth")["ClientSecretId"];
+                    opts.SaveTokens = true;
+                    opts.ClientId = Configuration.GetSection("GoogleAuth")["ClientId"];
+                    opts.ClientSecret = Configuration.GetSection("GoogleAuth")["ClientSecretId"];
                     //opts.SignInScheme = IdentityConstants.ExternalScheme;
                 });
 

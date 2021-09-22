@@ -28,4 +28,10 @@
     <PackageReference Include="Syncfusion.Licensing" Version="19.2.0.62" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="token.json\Google.Apis.Auth.OAuth2.Responses.TokenResponse-user">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
