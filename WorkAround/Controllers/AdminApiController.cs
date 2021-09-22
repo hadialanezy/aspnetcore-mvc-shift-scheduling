@@ -20,12 +20,10 @@ namespace WorkAround.Controllers
     public class AdminApiController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
-        private readonly UserManager<Employee> _userManager;
 
-        public AdminApiController(ApplicationDbContext context, UserManager<Employee> userManager)
+        public AdminApiController(ApplicationDbContext context)
         {
             _context = context;
-            _userManager = userManager;
         }
 
         // GET: adminApi/shift
@@ -57,7 +55,7 @@ namespace WorkAround.Controllers
         [Route(("shift"))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult> CreateShift(Shift shift)
+        public async Task<ActionResult<Shift>> CreateShift(Shift shift)
         {
             await _context.Shift.AddAsync(shift);
             await _context.SaveChangesAsync();
