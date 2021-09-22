@@ -52,18 +52,31 @@ namespace WorkAround
             //    })
                 services.AddAuthentication()
                 .AddCookie()
-                .AddGoogleOpenIdConnect(opts =>
+                .AddGoogle(opts =>
                 {
                     //opts.ClientId = "11920980241-84mg711hgs5clpk1b11d9bqpkb0srm75.apps.googleusercontent.com";
                     //opts.ClientSecret = "k9SVMw0JLRPg6uZM0_992DOp";
                     //opts.GetClaimsFromUserInfoEndpoint = true;
-                    opts.SaveTokens = true;
                     opts.ClientId = Configuration.GetSection("GoogleAuth")["ClientId"];
                     opts.ClientSecret = Configuration.GetSection("GoogleAuth")["ClientSecretId"];
+                    opts.SaveTokens = true;
+                    opts.Scope.Add("https://www.googleapis.com/auth/calendar.readonly");
                     //opts.SignInScheme = IdentityConstants.ExternalScheme;
+
+                    //opts.Events.OnCreatingTicket = ctx =>
+                    //{
+                    //    return Task.CompletedTask;
+                    //};
                 });
 
             services.AddControllersWithViews();
+
+            services.AddRazorPages(options =>
+            {
+                options.Conventions.AuthorizeFolder("/Account/Manage");
+                options.Conventions.AuthorizePage("/Account/Logout");
+                options.Conventions.AuthorizePage("/MyClaims");
+            });
 
         }
 
