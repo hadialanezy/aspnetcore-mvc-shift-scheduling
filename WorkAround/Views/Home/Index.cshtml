@@ -10,12 +10,12 @@
 @if (SignInManager.IsSignedIn(User))
 {
 <div class="container-sm">
-    <h3>Ledige vakter |<small class="text-muted"> @Html.DisplayFor(model => model.Workspace.Name)</small></h3>
+    <h3>Ledige vakter |<small class="text-muted"> <a asp-action="Calendar">Vis som kalender</a></small></h3>
 
     @foreach (var item in Model.Shifts) {
         <div class="col">
             <div class="card" style="width: 18rem; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
-                    <div class="card-body">
+                <div class="card-body">
                     <h5 class="card-title">@item.Type</h5>
                     <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
                     <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
@@ -30,18 +30,6 @@
             </div>
         </div>
     }
-    <div class="toast-container">
-        <div id="shift-taken-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="1000000">
-            <div class="toast-header">
-                <img src="..." class="rounded me-2" alt="...">
-                <strong class="me-auto">Du har tatt en vakt!</strong>
-                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-            <div class="toast-body">
-                Vakten finner du under din profil.
-            </div>
-        </div>
-    </div>
 </div>
 }
 else
