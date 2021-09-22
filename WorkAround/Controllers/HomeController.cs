@@ -17,8 +17,9 @@ namespace WorkAround.Controllers
 {
     public class AppointmentData
     {
-        public int Id { get; set; }
+        public int ? Id { get; set; }
         public string Subject { get; set; }
+        public string Description { get; set; } = null;
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
     }
