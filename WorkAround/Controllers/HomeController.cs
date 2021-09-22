@@ -112,6 +112,7 @@ namespace WorkAround.Controllers
         public async Task<IActionResult> Calendar()
         {
             ViewBag.appointments = await GetScheduleData();
+            ViewBag.workDays = new int[] { 1, 2, 3, 4, 5, 6 };
             return View();
         }
 
