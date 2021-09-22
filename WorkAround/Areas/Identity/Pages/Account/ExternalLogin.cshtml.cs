@@ -1,8 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Security.Claims;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Threading.Tasks;
@@ -85,9 +82,11 @@ namespace WorkAround.Areas.Identity.Pages.Account
 
             // Sign in the user with this external login provider if the user already has a login.
             // Sign in the user with this external login provider if the user already has a login.
-            var props = new AuthenticationProperties();
-            props.ExpiresUtc = DateTime.UtcNow.AddDays(5);
-            props.IsPersistent = true;
+            var props = new AuthenticationProperties
+            {
+                ExpiresUtc = DateTime.UtcNow.AddDays(5),
+                IsPersistent = true
+            };
             props.StoreTokens(info.AuthenticationTokens);
 
             var user = await _userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
@@ -160,7 +159,7 @@ namespace WorkAround.Areas.Identity.Pages.Account
                         // If account confirmation is required, we need to show the link if we don't have a real email sender
                         if (_userManager.Options.SignIn.RequireConfirmedAccount)
                         {
-                            return RedirectToPage("./RegisterConfirmation", new { Email = Input.Email });
+                            return RedirectToPage("./RegisterConfirmation", new { Input.Email });
                         }
 
                         var authProps = new AuthenticationProperties();
