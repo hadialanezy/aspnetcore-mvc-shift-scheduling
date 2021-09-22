@@ -11,43 +11,15 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Calendar</h1>
-<a class="nav-link text-dark" asp-area="" asp-controller="Calendar" asp-action="Google">Google</a>
-
-
-
-@if (ViewBag.EventList != null)
-{
-    <table class="table table-hover">
-        <tr>
-            <th>Navn</th>
-            <th>Organisator</th>
-            <th>Beskrivelse</th>
-            <th>Start</th>
-            <th>Slutt</th>
-        </tr>
-        @foreach (var item in ViewBag.EventList as List<WorkAround.Features.Calendar.CalendarEvent>)
-        {
-            <tr>
-                <td>@item.Summary</td>
-                <td>@item.Organizer</td>
-                <td>@item.Description</td>
-                <td>@item.StartTime</td>
-                <td>@item.EndTime</td>
-            </tr>
-        }
-    </table>
-}
-
+<h1>Kalender</h1>
 <div class="align-content-md-center">
     @(Html.EJS().Schedule("schedule")
     .Width("100%")
     .Height("550px")
     .Readonly(true)
-    .EventSettings(e =>
-        e.DataSource((ViewBag.EventList)
-            )
-    )
+        .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.appointments })
+        .StartHour("06:00")
+        .EndHour("24:00")
     .SelectedDate(new DateTime(2021, 9, 21))
     .Render()
     )
