@@ -8,18 +8,34 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WorkAround.Data;
 using WorkAround.Models;
 
 namespace WorkAround.Controllers
 {
+    public class AppointmentData
+    {
+        public int Id { get; set; }
+        public string Subject { get; set; }
+        public DateTime StartTime { get; set; }
+        public DateTime EndTime { get; set; }
+    }
     public class WorkspaceIndexViewModel
     {
         public Workspace Workspace { get; set; }
         public IEnumerable<Employee> Employees { get; set; }
         public IEnumerable<Shift> Shifts { get; set; }
 
+    }
+
+    public class DetailsViewModel
+    {
+        public Shift Shift { get; set; }
+        public Workspace Workspace { get; set; }
+        public Employee Employee { get; set; }
+        
     }
     [Authorize]
     public class HomeController : Controller
@@ -38,14 +54,40 @@ namespace WorkAround.Controllers
         public async Task<IActionResult> Index()
         {
             var user = await _userManager.GetUserAsync(HttpContext.User);
-                var viewModel = new WorkspaceIndexViewModel() {
+            var userShifts = _context.Shift.Where(s => s.EmployeeId == user.Id).Select(s => s.StartDate.Day);
+            var viewModel = new WorkspaceIndexViewModel() {
                     Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
                     Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId 
                                                              && (s.EmployeeId == null || s.PreviouslyTaken) 
-                                                             && s.StartDate.Date >= DateTime.Today)
+                                                             && s.StartDate.Date > DateTime.Today
+                                                             && !userShifts.Contains(s.StartDate.Day))
                         .OrderBy(s => s.StartDate).ToListAsync(),
                     Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
                 };
+
+            return View(viewModel);
+        }
+
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) {
+                return NotFound();
+            }
+            var shift = await _context.Shift
+                .Include(s => s.Employee)
+                .Include(s => s.Workspace)
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (shift == null) {
+                return NotFound();
+            }
+
+            var viewModel = new DetailsViewModel
+            {
+                Workspace = shift.Workspace,
+                Employee = shift.Employee,
+                Shift = shift
+            };
+
             return View(viewModel);
         }
 
@@ -54,10 +96,49 @@ namespace WorkAround.Controllers
         {
             var user = await _userManager.GetUserAsync(HttpContext.User);
             var shift = await _context.Shift.FindAsync(id);
-            shift.TakeShift(user.Id);
-            _context.Update(shift);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            if (shift.EmployeeId == null || shift.PreviouslyTaken)
+            {
+                shift.TakeShift(user.Id);
+                _context.Update(shift);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                return NotFound();
+            }
+        }
+
+        public async Task<IActionResult> Calendar()
+        {
+            ViewBag.appointments = await GetScheduleData();
+            ViewBag.workDays = new int[] { 1, 2, 3, 4, 5, 6 };
+            return View();
+        }
+
+        public async Task<List<AppointmentData>> GetScheduleData()
+        {
+            List<AppointmentData> appData = new List<AppointmentData>();
+            var user = await _userManager.GetUserAsync(HttpContext.User);
+
+            var userData = new WorkspaceIndexViewModel() {
+                Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
+                Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId
+                                                         && (s.EmployeeId == null || s.PreviouslyTaken)
+                                                         && s.StartDate.Date > DateTime.Today)
+                    .OrderBy(s => s.StartDate).ToListAsync(),
+                Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
+            };
+            foreach (var shift in userData.Shifts)
+            {
+                appData.Add(new AppointmentData {
+                    Id = shift.Id,
+                    Subject = shift.Type.ToString(),
+                    StartTime = shift.StartDate,
+                    EndTime = shift.EndDate
+                });
+            }
+            return appData;
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

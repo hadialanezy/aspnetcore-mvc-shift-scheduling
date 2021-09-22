@@ -1,0 +1,44 @@
+﻿@model WorkAround.Controllers.DetailsViewModel
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Ta vakt</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Shift.Type)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Shift.Type)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Shift.StartDate)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Shift.StartDate)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Shift.EndDate)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Shift.EndDate)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Workspace)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Workspace.Name)
+        </dd>
+    </dl>
+</div>
+<div>
+    <form asp-controller="Home" asp-action="TakeShift" asp-route-id="@Model.Shift.Id">
+        <button id="take-shift-btn" class="btn btn-primary me-md-2" type="submit">BEKREFT VAKT</button>
+    </form>
+    <a asp-action="Index">Back to List</a>
+</div>
