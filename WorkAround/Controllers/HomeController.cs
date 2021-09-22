@@ -37,7 +37,6 @@ namespace WorkAround.Controllers
         public Employee Employee { get; set; }
         
     }
-    [Authorize]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -54,6 +53,8 @@ namespace WorkAround.Controllers
         public async Task<IActionResult> Index()
         {
             var user = await _userManager.GetUserAsync(HttpContext.User);
+            if (user == null)
+                return View();
             var userShifts = _context.Shift.Where(s => s.EmployeeId == user.Id).Select(s => s.StartDate.Day);
             var viewModel = new WorkspaceIndexViewModel() {
                     Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),

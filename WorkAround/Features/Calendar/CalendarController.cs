@@ -11,6 +11,7 @@ using Google.Apis.Services;
 using Google.Apis.Util.Store;
 using System.Web;
 using Google.Apis.Auth.AspNetCore3;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using WorkAround.Data;
@@ -44,16 +45,18 @@ namespace WorkAround.Features.Calendar
             return View();
         }
 
-        [GoogleScopedAuthorize(CalendarService.ScopeConstants.CalendarReadonly)]
+        //[GoogleScopedAuthorize(CalendarService.ScopeConstants.Calendar)]
         //[Authorize]
-        public async Task<IActionResult> Google([FromServices] IGoogleAuthProvider auth)
+        public async Task<IActionResult> Google()
         {
-            GoogleCredential credential = await auth.GetCredentialAsync();
-
+            //GoogleCredential credential = await auth.GetCredentialAsync();
+            //var stuff = await HttpContext.AuthenticateAsync();
+            var token = await HttpContext.GetTokenAsync("access_token");
+            var credentials = GoogleCredential.FromAccessToken(token);
             // Create Google Calendar API service.
             var service = new CalendarService(new BaseClientService.Initializer()
             {
-                HttpClientInitializer = credential,
+                HttpClientInitializer = credentials,
                 ApplicationName = ApplicationName,
             });
 

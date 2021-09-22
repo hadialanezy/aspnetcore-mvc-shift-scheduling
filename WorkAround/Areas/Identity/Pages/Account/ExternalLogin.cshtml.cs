@@ -6,6 +6,7 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -50,9 +51,6 @@ namespace WorkAround.Areas.Identity.Pages.Account
         public class InputModel
         {
             [Required]
-            public string Name { get; set; }
-
-            [Required]
             [EmailAddress]
             public string Email { get; set; }
         }
@@ -86,32 +84,42 @@ namespace WorkAround.Areas.Identity.Pages.Account
             }
 
             // Sign in the user with this external login provider if the user already has a login.
-            var result = await _signInManager.ExternalLoginSignInAsync(info.LoginProvider, info.ProviderKey, isPersistent: false, bypassTwoFactor : true);
-            if (result.Succeeded)
-            {
-                _logger.LogInformation("{Name} logged in with {LoginProvider} provider.", info.Principal.Identity.Name, info.LoginProvider);
-                return LocalRedirect(returnUrl);
-            }
-            if (result.IsLockedOut)
-            {
-                return RedirectToPage("./Lockout");
-            }
-            else
-            {
-                // If the user does not have an account, then ask the user to create an account.
-                ReturnUrl = returnUrl;
-                ProviderDisplayName = info.ProviderDisplayName;
-                if (info.Principal.HasClaim(c => c.Type == ClaimTypes.Email))
-                {
-                    Input = new InputModel
-                    {
-                        Email = info.Principal.FindFirstValue(ClaimTypes.Email),
-                        Name = info.Principal.FindFirstValue(ClaimTypes.Name)
+            // Sign in the user with this external login provider if the user already has a login.
+            var props = new AuthenticationProperties();
+            props.ExpiresUtc = DateTime.UtcNow.AddDays(5);
+            props.IsPersistent = true;
+            props.StoreTokens(info.AuthenticationTokens);
 
-                    };
-                }
-                return Page();
-            }
+            var user = await _userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
+            await _signInManager.SignInAsync(user, props);
+            await _signInManager.UpdateExternalAuthenticationTokensAsync(info);
+            return LocalRedirect(returnUrl);
+            //var result = await _signInManager.ExternalLoginSignInAsync(info.LoginProvider, info.ProviderKey, isPersistent: false, bypassTwoFactor : true);
+            //if (result.Succeeded)
+            //{
+            //    _logger.LogInformation("{Name} logged in with {LoginProvider} provider.", info.Principal.Identity.Name, info.LoginProvider);
+            //    return LocalRedirect(returnUrl);
+            //}
+            //if (result.IsLockedOut)
+            //{
+            //    return RedirectToPage("./Lockout");
+            //}
+            //else
+            //{
+            //    // If the user does not have an account, then ask the user to create an account.
+            //    ReturnUrl = returnUrl;
+            //    ProviderDisplayName = info.ProviderDisplayName;
+            //    if (info.Principal.HasClaim(c => c.Type == ClaimTypes.Email))
+            //    {
+            //        Input = new InputModel
+            //        {
+            //            Email = info.Principal.FindFirstValue(ClaimTypes.Email),
+            //            //Name = info.Principal.FindFirstValue(ClaimTypes.Name)
+
+            //        };
+            //    }
+            //    return Page();
+            //}
         }
 
         public async Task<IActionResult> OnPostConfirmationAsync(string returnUrl = null)
@@ -155,6 +163,11 @@ namespace WorkAround.Areas.Identity.Pages.Account
                             return RedirectToPage("./RegisterConfirmation", new { Email = Input.Email });
                         }
 
+                        var authProps = new AuthenticationProperties();
+                        authProps.StoreTokens(info.AuthenticationTokens);
+                        authProps.IsPersistent = true;
+
+                        await _signInManager.SignInAsync(user, authProps);
                         await _signInManager.SignInAsync(user, isPersistent: false, info.LoginProvider);
 
                         return LocalRedirect(returnUrl);
