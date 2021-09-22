@@ -45,30 +45,6 @@ namespace WorkAround.Controllers
             return View(viewModel);
         }
 
-        // GET: EmployeeController/Details/5
-        public IActionResult Details(int id)
-        {
-            return View();
-        }
-
-
-        // GET: EmployeeController/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                NotFound();
-            }
-
-            var employee = await _context.Employee.FindAsync(id);
-            if (employee == null)
-            {
-                NotFound();
-            }
-
-            return View(employee);
-        }
-
         [HttpPost]
         public async Task<IActionResult> SwapShift(int id)
         {
@@ -78,75 +54,6 @@ namespace WorkAround.Controllers
             _context.Update(shift);
             await _context.SaveChangesAsync();
             Thread.Sleep(5000);
-            return RedirectToAction(nameof(Index));
-        }
-
-
-        // POST: EmployeeController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, Employee employee)
-        {
-            if (id != employee.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(employee);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (id != employee.Id)
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-
-                return RedirectToAction(nameof(Index));
-            }
-
-            return View(employee);
-        }
-
-        // GET: EmployeeController/Delete/5
-        public async Task <IActionResult> Delete(string id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var employee = await _context.Employee.FirstOrDefaultAsync(e => e.Id == id);
-            if (employee == null)
-            {
-                return NotFound();
-            }
-            
-            return View(employee);
-        }
-
-        // POST: EmployeeController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task <IActionResult> DeleteConfirmed(string id)
-        {
-            var employee = await _context.Employee.FindAsync(id);
-            if (id != employee.Id)
-            {
-                return NotFound();
-            }
-
-            _context.Employee.Remove(employee);
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
     }
