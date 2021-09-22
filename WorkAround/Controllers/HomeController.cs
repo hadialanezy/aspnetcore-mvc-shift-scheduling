@@ -15,6 +15,13 @@ using WorkAround.Models;
 
 namespace WorkAround.Controllers
 {
+    public class AppointmentData
+    {
+        public int Id { get; set; }
+        public string Subject { get; set; }
+        public DateTime StartTime { get; set; }
+        public DateTime EndTime { get; set; }
+    }
     public class WorkspaceIndexViewModel
     {
         public Workspace Workspace { get; set; }
@@ -100,6 +107,37 @@ namespace WorkAround.Controllers
             {
                 return NotFound();
             }
+        }
+
+        public async Task<IActionResult> Calendar()
+        {
+            ViewBag.appointments = await GetScheduleData();
+            return View();
+        }
+
+        public async Task<List<AppointmentData>> GetScheduleData()
+        {
+            List<AppointmentData> appData = new List<AppointmentData>();
+            var user = await _userManager.GetUserAsync(HttpContext.User);
+
+            var userData = new WorkspaceIndexViewModel() {
+                Workspace = await _context.Workspace.FindAsync(user.WorkspaceId),
+                Shifts = await _context.Shift.Where(s => s.WorkspaceId == user.WorkspaceId
+                                                         && (s.EmployeeId == null || s.PreviouslyTaken)
+                                                         && s.StartDate.Date > DateTime.Today)
+                    .OrderBy(s => s.StartDate).ToListAsync(),
+                Employees = await _context.Employee.Where(e => e.WorkspaceId == user.WorkspaceId).ToListAsync()
+            };
+            foreach (var shift in userData.Shifts)
+            {
+                appData.Add(new AppointmentData {
+                    Id = shift.Id,
+                    Subject = shift.Type.ToString(),
+                    StartTime = shift.StartDate,
+                    EndTime = shift.EndDate
+                });
+            }
+            return appData;
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
