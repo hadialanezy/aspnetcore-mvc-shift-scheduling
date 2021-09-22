@@ -1,5 +1,6 @@
 ﻿@model WorkAround.Controllers.WorkspaceIndexViewModel
 @using Microsoft.AspNetCore.Identity
+@using Microsoft.CodeAnalysis.CSharp.Syntax
 @inject SignInManager<Employee> SignInManager
 @inject UserManager<Employee> UserManager
 
@@ -13,22 +14,63 @@
     <h3>Ledige vakter |<small class="text-muted"> <a asp-action="Calendar">Vis som kalender</a></small></h3>
 
     @foreach (var item in Model.Shifts) {
-        <div class="col">
-            <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
-                <div class="card-body">
-                    <h5 class="card-title">@item.Type</h5>
-                    <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
-                    <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
-                    <div class="card-text">
-                        @item.StartDate.ToString("HH:mm") -
-                        @item.EndDate.ToString("HH:mm")
-                    </div>
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id">TA VAKT</a>
+        @if(item.PreviouslyTaken)
+        {
+            <div class="col">
+                <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 3px solid #3D5A80">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Type</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
+                        <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
+                        <div class="card-text">
+                            @item.StartDate.ToString("HH:mm") -
+                            @item.EndDate.ToString("HH:mm")
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id">TA VAKT</a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        }
+        else if ((DateTime.Today.AddDays(3)) >= item.StartDate)
+        {
+            <div class="col">
+                <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 3px solid #EE6C4D ">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Type</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
+                        <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
+                        <div class="card-text">
+                            @item.StartDate.ToString("HH:mm") -
+                            @item.EndDate.ToString("HH:mm")
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id">TA VAKT</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col">
+                <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Type</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
+                        <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
+                        <div class="card-text">
+                            @item.StartDate.ToString("HH:mm") -
+                            @item.EndDate.ToString("HH:mm")
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id">TA VAKT</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
     }
 </div>
 }
