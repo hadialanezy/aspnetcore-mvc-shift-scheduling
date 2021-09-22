@@ -5,13 +5,13 @@
     <h3>Ledige vakter |<small class="text-muted"> <a asp-action="Index">Vis som liste</a></small></h3>
 </div>
 @(Html.EJS().Schedule("schedule")
-    .Height("550px")
+    .Height("300px")
     .Views(view => {view.Option(View.WorkWeek).WorkDays(ViewBag.workDays).Add();
     })
     .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.appointments })
-    .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.appointments })
     .StartHour("06:00")
     .EndHour("24:00")
+    .TimeScale(ts => ts.Enable(false).Interval(120).SlotCount(1))
     .SelectedDate(new DateTime(2021, 9, 27))
     .Render()
     )
