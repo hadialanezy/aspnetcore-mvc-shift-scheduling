@@ -6,7 +6,9 @@
 </div>
 @(Html.EJS().Schedule("schedule")
     .Height("300px")
-    .Views(view => {view.Option(View.WorkWeek).WorkDays(ViewBag.workDays).Add();
+    .Views(view =>
+    {
+        view.Option(View.WorkWeek).WorkDays(ViewBag.workDays).Add();
     })
     .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.appointments })
     .StartHour("06:00")
