@@ -11,14 +11,14 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <div class="container-sm">
-        <h4 style="text-align: center; color: #293241">Ledige vakter | <a asp-action="Calendar" style="color: #EE6C4D; text-decoration: none;">Vis som kalender</a></h4>
+        <h4 style="text-align: center; color: #e0fbfc">Ledige vakter | <a asp-action="Calendar" style="color: #EE6C4D; text-decoration: none;">Vis som kalender</a></h4>
 
         @foreach (var item in Model.Shifts)
         {
             @if (DateTime.Today.AddDays(3) >= item.StartDate)
             {
                 <div class="col">
-                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #3d5a80; border: 3px solid #EE6C4D; background: #e0fbfc;">
+                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #293241; border: 3px solid #EE6C4D; background: #e0fbfc;">
                         <div class="card-body" >
                             <h5 class="card-title" style="color: #293241">@item.Type |<small class="text-muted"> @item.Workspace.Name</small></h5>
                             <div class="card-text" style="color: #293241">@item.StartDate.ToString("dd/MM")</div>
@@ -36,7 +36,7 @@
             else if (item.PreviouslyTaken)
             {
                 <div class="col">
-                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #3d5a80; border: 3px solid #3D5A80; background: #e0fbfc;">
+                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #293241; border: 3px solid #3D5A80; background: #e0fbfc;">
                         <div class="card-body">
                             <h5 class="card-title" style="color: #293241">@item.Type |<small class="text-muted"> @item.Workspace.Name</small></h5>
                             <div class="card-text" style="color: #293241">@item.StartDate.ToString("dd/MM")</div>
@@ -54,7 +54,7 @@
             else
             {
                 <div class="col">
-                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #3d5a80; background: #e0fbfc;">
+                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #293241; background: #e0fbfc;">
                         <div class="card-body">
                             <h5 class="card-title" style="color: #293241">@item.Type |<small class="text-muted"> @item.Workspace.Name</small></h5>
                             <div class="card-text" style="color: #293241">@item.StartDate.ToString("dd/MM")</div>
