@@ -16,15 +16,51 @@
 </div>
 <div class="align-content-md-center">
     @(Html.EJS().Schedule("schedule")
-    .Width("100%")
-    .Height("550px")
-    .Readonly(true)
+        .Width("100%")
+        .Height("550px")
+        .Readonly(true)
         .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.appointments })
         .StartHour("06:00")
         .EndHour("24:00")
         .FirstDayOfWeek(1)
         .TimeScale(ts => ts.Enable(true).Interval(120).SlotCount(1))
         .SelectedDate(new DateTime(2021, 9, 21))
-    .Render()
-    )
+        .Render()
+        )
 </div>
+<script>
+    loadCultureFiles('nb');
+    function loadCultureFiles(name) {
+        var files = ['ca-gregorian.json', 'numberingSystems.json', 'numbers.json', 'timeZoneNames.json', 'ca-islamic.json'];
+        var loader = ej.base.loadCldr;
+        var loadCulture = function (prop) {
+            var val, ajax;
+            if (files[prop] === 'numberingSystems.json') {
+                ajax = new ej.base.Ajax(location.origin + '/../Scripts/cldr-data/supplemental/' + files[prop], 'GET', false);
+            } else {
+                ajax = new ej.base.Ajax(location.origin + '/../Scripts/cldr-data/main/' + name + '/' + files[prop], 'GET', false);
+            }
+            ajax.onSuccess = function (value) {
+                val = value;
+            };
+            ajax.send();
+            loader(JSON.parse(val));
+        };
+        for (var prop = 0; prop < files.length; prop++) {
+            loadCulture(prop);
+        }
+    }
+    ej.base.L10n.load({
+        'nb': {
+            "schedule": {
+                "day": "Dag",
+                "week": "Uke",
+                "workWeek": "Arbeidsuke",
+                "month": "Måned",
+                "agenda": "Agenda",
+                "today": "I dag"
+            }
+        }
+    });
+    ej.base.setCulture('nb');
+</script>

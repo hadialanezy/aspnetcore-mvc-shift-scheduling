@@ -1,18 +1,9 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.HttpsPolicy;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Google.Apis.Auth.AspNetCore3;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using WorkAround.Data;
 using WorkAround.Models;
 
@@ -38,35 +29,14 @@ namespace WorkAround
             services.AddDefaultIdentity<Employee>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
-            //services.AddAuthentication(o =>
-            //    {
-            //        // This forces challenge results to be handled by Google OpenID Handler, so there's no
-            //        // need to add an AccountController that emits challenges for Login.
-            //        //o.DefaultChallengeScheme = GoogleOpenIdConnectDefaults.AuthenticationScheme;
-            //        // This forces forbid results to be handled by Google OpenID Handler, which checks if
-            //        // extra scopes are required and does automatic incremental auth.
-            //        //o.DefaultForbidScheme = GoogleOpenIdConnectDefaults.AuthenticationScheme;
-            //        // Default scheme that will handle everything else.
-            //        // Once a user is authenticated, the OAuth2 token info is stored in cookies.
-            //        //o.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
-            //    })
-                services.AddAuthentication()
+            services.AddAuthentication()
                 .AddCookie()
                 .AddGoogle(opts =>
                 {
-                    //opts.ClientId = "11920980241-84mg711hgs5clpk1b11d9bqpkb0srm75.apps.googleusercontent.com";
-                    //opts.ClientSecret = "k9SVMw0JLRPg6uZM0_992DOp";
-                    //opts.GetClaimsFromUserInfoEndpoint = true;
                     opts.ClientId = Configuration.GetSection("GoogleAuth")["ClientId"];
                     opts.ClientSecret = Configuration.GetSection("GoogleAuth")["ClientSecretId"];
                     opts.SaveTokens = true;
                     opts.Scope.Add("https://www.googleapis.com/auth/calendar.readonly");
-                    //opts.SignInScheme = IdentityConstants.ExternalScheme;
-
-                    //opts.Events.OnCreatingTicket = ctx =>
-                    //{
-                    //    return Task.CompletedTask;
-                    //};
                 });
 
             services.AddControllersWithViews();
