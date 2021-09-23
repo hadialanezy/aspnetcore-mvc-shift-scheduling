@@ -5,35 +5,34 @@
 }
 
 <div class="container">
-    
-        <div style="display: flex; align-items: center; justify-items: center; width: 100%; padding: 5px; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 1px solid #293241; border-radius: 3px;">
-            <div style="width: 40%; margin: 0 auto;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" fill="#EE6C4D" margin="0 auto" class="bi bi-person-bounding-box" viewBox="0 0 16 16">
-                    <path d="M1.5 1a.5.5 0 0 0-.5.5v3a.5.5 0 0 1-1 0v-3A1.5 1.5 0 0 1 1.5 0h3a.5.5 0 0 1 0 1h-3zM11 .5a.5.5 0 0 1 .5-.5h3A1.5 1.5 0 0 1 16 1.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 1-.5-.5zM.5 11a.5.5 0 0 1 .5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 1 0 1h-3A1.5 1.5 0 0 1 0 14.5v-3a.5.5 0 0 1 .5-.5zm15 0a.5.5 0 0 1 .5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a.5.5 0 0 1 0-1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 1 .5-.5z" />
-                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-                </svg>
-            </div>
-            <div style="width: 60%; margin: 0 auto; margin-right: 10px; text-align: end">
-                <p style="color: #293241">
-                    <h5>@Html.DisplayFor(model => model.User.Name)</h5>
-                    <div><h6 class="card-subtitle mb-2 text-muted">@Html.DisplayFor(model => model.User.Role)</h6></div>
-                    <div><a href="mailto:@Model.User.Email">@Html.DisplayFor(model => model.User.Email)</a></div>
-                    <div><a href="tel:@Model.User.PhoneNumber">@Html.DisplayFor(model => model.User.PhoneNumber)</a></div>
-                </p>
-            </div>
+    <div class="row" style="display: flex; align-items: center; justify-items: center; width: 100%; box-shadow: 5px 5px 3px #3D5A80; border: 1px solid #98C1D9; border-radius: 5px; background: #E0FBFC; margin: 0 auto; margin-bottom: 10px;">
+        <div class="col-5" style="width: 100%; margin: 0 auto;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" fill="#EE6C4D" margin="0 auto" class="bi bi-person-bounding-box" viewBox="0 0 16 16">
+                <path d="M1.5 1a.5.5 0 0 0-.5.5v3a.5.5 0 0 1-1 0v-3A1.5 1.5 0 0 1 1.5 0h3a.5.5 0 0 1 0 1h-3zM11 .5a.5.5 0 0 1 .5-.5h3A1.5 1.5 0 0 1 16 1.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 1-.5-.5zM.5 11a.5.5 0 0 1 .5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 1 0 1h-3A1.5 1.5 0 0 1 0 14.5v-3a.5.5 0 0 1 .5-.5zm15 0a.5.5 0 0 1 .5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a.5.5 0 0 1 0-1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 1 .5-.5z" />
+                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+            </svg>
         </div>
+        <div class="col-7" style="width: 100%; margin: 0 auto; text-align: end">
+            <p style="color: #293241">
+                <h5 style="color: #293241">@Html.DisplayFor(model => model.User.Name)</h5>
+                <div><h6 style="color: #293241" class="card-subtitle mb-2 text-muted">@Html.DisplayFor(model => model.User.Role)</h6></div>
+                <div><a style="color: #3d5a80; text-decoration: #3d5a80" href="mailto:@Model.User.Email">@Html.DisplayFor(model => model.User.Email)</a></div>
+                <div><a style="color: #3d5a80; text-decoration: none" href="tel:@Model.User.PhoneNumber">@Html.DisplayFor(model => model.User.PhoneNumber)</a></div>
+            </p>
+        </div>
+    </div>
     <div style="text-align: center">
-        <h3 style="color: #293241; text-align: center">Mine Vakter |<small class="text-muted"> <a style="color: #293241; text-decoration: none;" asp-controller="Calendar" asp-action="Index">Vis som kalender</a></small></h3>
+        <h4 style="color: #293241; text-align: center">Mine vakter |<a style="color: #EE6C4D; text-decoration: none;" asp-controller="Calendar" asp-action="Index"> Vis som kalender</a></h4>
     </div>
     <div id="SwapShiftAlertPlaceholder"></div>
 
     @foreach (var item in Model.Shifts) {
-        <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
+        <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #3D5A80; background: #e0fbfc">
             <div class="card-body">
-                <h5 class="card-title">@item.Type</h5>
-                <h6 class="card-subtitle mb-2 text-muted">@item.Workspace.Name</h6>
-                <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
-                <div class="card-text">
+                <h5 class="card-title" style="color: #293241">@item.Type</h5>
+                <h6 class="card-subtitle mb-2 text-muted" style="color: #293241">@item.Workspace.Name</h6>
+                <div class="card-text" style="color: #293241">@item.StartDate.ToString("dd/MM")</div>
+                <div class="card-text" style="color: #293241">
                     @item.StartDate.ToString("HH:mm") -
                     @item.EndDate.ToString("HH:mm")
                 </div>
@@ -42,7 +41,7 @@
                         @if (item.PreviouslyTaken) {
                             <button id="swap-shift-btn" class="btn btn-secondary me-md-2" type="submit" disabled>VENTER</button>
                         } else {
-                            <button id="swap-shift-btn" class="btn btn-primary me-md-2" type="submit">BYTT VAKT</button>
+                            <button style="color: #E0FBFC; background: #ee6c4d; border: 2px solid #ee6c4d" id="swap-shift-btn" class="btn btn-primary me-md-2" type="submit">BYTT VAKT</button>
                         }
                     </form>
                 </div>
