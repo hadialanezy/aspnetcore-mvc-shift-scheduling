@@ -55,7 +55,8 @@ html {
 
 body {
     /* Margin bottom by footer height */
-    background-color: #98C1D9;
+    background-color: #3D5A80;
+    background: #3D5A80;
     margin-bottom: 60px;
     font-family: 'Roboto', sans-serif;
     font-size: 16px;
