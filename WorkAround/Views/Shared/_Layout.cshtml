@@ -28,9 +28,9 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark border-bottom box-shadow mb-3" style="background-color: #293241">
+        <nav class="box-shadow p-1" style="background-color: #293241">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><img class="pt-2;" src="logo.png" style="width: 50%; " /></a>
+                <a class="navbar-brand justify-content-sm-center" asp-area="" asp-controller="Home" asp-action="Index"><img src="./pics/WA1orange.png" style="width: 60%;" /></a>
 
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
@@ -46,8 +46,8 @@
             </div>
         </nav>
     </header>
-    <div class="container" style="background: #3D5A80; margin-top: none">
-        <main role="main" class="pb-3">
+    <div class="container">
+        <main role="main" class="pb-3 m-2">
             @RenderBody()
         </main>
     </div>
