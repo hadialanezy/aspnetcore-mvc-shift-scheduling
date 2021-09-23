@@ -164,10 +164,7 @@ namespace WorkAround.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("EmployeeId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("EmployeeId1")
+                    b.Property<string>("EmployeeId")
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("EndTime")
@@ -184,7 +181,7 @@ namespace WorkAround.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmployeeId1");
+                    b.HasIndex("EmployeeId");
 
                     b.ToTable("CalendarEvent");
                 });
@@ -270,18 +267,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "C8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "cafaa8ca-5a01-4c79-a72e-90bed0505f94",
+                            ConcurrencyStamp = "2033cd01-f3e3-4df0-8991-1e94adacffbb",
                             Email = "ida@hauge.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Ida Hauge",
                             NormalizedEmail = "IDA@HAUGE.COM",
                             NormalizedUserName = "IDA@HAUGE.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAEGGpuyPRxtLP5jYNA12fW2agtSKuXc4XPi+ugMbfecfBdNyvV1V7LuRQYLxI2JJvvA==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEHLFZGfluNMiSEXAKHAsRfuMkMESNa1iY+LIt7StcLig8nWzwcQjRLDdTrrpzWr0hA==",
                             PhoneNumber = "+47 989 89 898",
                             PhoneNumberConfirmed = false,
                             Role = 0,
-                            SecurityStamp = "1e229ee7-f6e8-45b9-9826-3194d48c5cd1",
+                            SecurityStamp = "19740549-da7c-4381-b62a-bd3c16b769ed",
                             TwoFactorEnabled = false,
                             UserName = "ida@hauge.com",
                             WorkspaceId = 1
@@ -290,18 +287,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "E8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "598f1e40-3604-4387-9378-1f6fe03b922f",
+                            ConcurrencyStamp = "84b45c1f-4f50-406b-86ef-63be86b64933",
                             Email = "hadi@alanezy.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Hadi Alanezy",
                             NormalizedEmail = "HADI@ALANEZY.COM",
                             NormalizedUserName = "HADI@ALANEZY.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAECGtmFuLs1VH+ON8a28spgPYXqXucBInHqUqg6HP1tJjHddQEv/3tPmchMBcUsmKpA==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEM17ti3RQV0WowapFmhILc6cwPyV1CcjH/0rIXIKoft2W8tX3KoRG/IZ1SUW6dSluQ==",
                             PhoneNumber = "+47 464 64 646",
                             PhoneNumberConfirmed = false,
-                            Role = 0,
-                            SecurityStamp = "71382b25-8074-412c-a3cc-12e8a6fbc42b",
+                            Role = 2,
+                            SecurityStamp = "79f5b6ff-0c96-47cd-897a-2183951a8c9c",
                             TwoFactorEnabled = false,
                             UserName = "hadi@alanezy.com",
                             WorkspaceId = 1
@@ -310,18 +307,18 @@ namespace WorkAround.Migrations
                         {
                             Id = "D8D8D84F-1D0C-4CC7-B208-EB2CBE13DD4E",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "fe85453c-53b9-4567-a5d6-a392291c3dcb",
+                            ConcurrencyStamp = "7c48e703-f0a0-4f74-98ec-61ba80af57a9",
                             Email = "johanne@stemre.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Johanne Stemre",
                             NormalizedEmail = "JOHANNE@STEMRE.COM",
                             NormalizedUserName = "JOHANNE@STEMRE.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAEISt9Nph7Kh2dhRpzpjdl6d8E9go5wVOtFMxBKe8BlQJiJmy1pC5QkS/Fw4MB+BLzA==",
+                            PasswordHash = "AQAAAAEAACcQAAAAED6oB4Es0CApr9KjsDoq5AvN0pXcW9TljkLRlIqCDyMKZyO3ugHrpgSCwb30n4ZvrQ==",
                             PhoneNumber = "+47 929 29 292",
                             PhoneNumberConfirmed = false,
                             Role = 0,
-                            SecurityStamp = "efe73b6a-6858-451d-bf38-bf679163be0c",
+                            SecurityStamp = "b80de0d0-f1d9-417f-8a2b-5bb3773b68bf",
                             TwoFactorEnabled = false,
                             UserName = "johanne@stemre.com",
                             WorkspaceId = 1
@@ -477,8 +474,8 @@ namespace WorkAround.Migrations
             modelBuilder.Entity("WorkAround.Features.Calendar.CalendarEvent", b =>
                 {
                     b.HasOne("WorkAround.Models.Employee", "Employee")
-                        .WithMany()
-                        .HasForeignKey("EmployeeId1");
+                        .WithMany("CalendarEvents")
+                        .HasForeignKey("EmployeeId");
 
                     b.Navigation("Employee");
                 });
@@ -497,7 +494,7 @@ namespace WorkAround.Migrations
             modelBuilder.Entity("WorkAround.Models.Shift", b =>
                 {
                     b.HasOne("WorkAround.Models.Employee", "Employee")
-                        .WithMany()
+                        .WithMany("Shifts")
                         .HasForeignKey("EmployeeId");
 
                     b.HasOne("WorkAround.Models.Workspace", "Workspace")
@@ -509,6 +506,13 @@ namespace WorkAround.Migrations
                     b.Navigation("Employee");
 
                     b.Navigation("Workspace");
+                });
+
+            modelBuilder.Entity("WorkAround.Models.Employee", b =>
+                {
+                    b.Navigation("CalendarEvents");
+
+                    b.Navigation("Shifts");
                 });
 #pragma warning restore 612, 618
         }
