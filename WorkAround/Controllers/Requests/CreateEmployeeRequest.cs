@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using WorkAround.Models;
+﻿using WorkAround.Models;
 
 namespace WorkAround.Controllers.Requests
 {

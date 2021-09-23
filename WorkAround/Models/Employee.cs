@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
-using WorkAround.Features.Calendar;
 
 namespace WorkAround.Models
 {
     public enum RoleType {
-        Låseansvarlig,
-        Kasse,
-        Kolonial,
+        Deltid,
+        Heltid,
+        Tilkallingsvikar,
+        
     }
     
     public class Employee : IdentityUser
@@ -23,6 +23,5 @@ namespace WorkAround.Models
         public int WorkspaceId { get; set; }
         public Workspace Workspace { get; set; }
         public List<Shift> Shifts { get; set; } = new();
-        public List<CalendarEvent> CalendarEvents { get; set; } = new();
     }
 }

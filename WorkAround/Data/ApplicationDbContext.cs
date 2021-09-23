@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Identity;
-using WorkAround.Features.Calendar;
 using WorkAround.Models;
 
 namespace WorkAround.Data
@@ -13,7 +12,6 @@ namespace WorkAround.Data
         public DbSet<Employee> Employee { get; set; }
         public DbSet<Workspace> Workspace { get; set; }
         public DbSet<Shift> Shift { get; set; }
-        public DbSet<CalendarEvent> CalendarEvent { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options) { }
@@ -42,6 +40,7 @@ namespace WorkAround.Data
                     UserName = "ida@hauge.com",
                     NormalizedUserName = "IDA@HAUGE.COM",
                     WorkspaceId = 1,
+                    Role = RoleType.Deltid,
                     Email = "ida@hauge.com",
                     NormalizedEmail = "IDA@HAUGE.COM",
                     PhoneNumber = "+47 989 89 898",
@@ -54,6 +53,7 @@ namespace WorkAround.Data
                     UserName = "hadi@alanezy.com",
                     NormalizedUserName = "HADI@ALANEZY.COM",
                     WorkspaceId = 1,
+                    Role = RoleType.Tilkallingsvikar,
                     NormalizedEmail = "HADI@ALANEZY.COM",
                     Email = "hadi@alanezy.com",
                     PhoneNumber = "+47 464 64 646",
@@ -66,6 +66,7 @@ namespace WorkAround.Data
                     UserName = "johanne@stemre.com",
                     NormalizedUserName = "JOHANNE@STEMRE.COM",
                     WorkspaceId = 1,
+                    Role = RoleType.Deltid,
                     Email = "johanne@stemre.com",
                     NormalizedEmail = "JOHANNE@STEMRE.COM",
                     PhoneNumber = "+47 929 29 292",
