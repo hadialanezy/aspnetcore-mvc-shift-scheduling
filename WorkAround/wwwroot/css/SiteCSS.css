@@ -13,14 +13,14 @@ a {
 
 .btn-primary {
     color: #E0FBFC;
-    background-color: #3D5A80;
-    border-color: #3D5A80;
+    background-color: #EE6C4D;
+    border-color: #EE6C4D;
 }
 
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
     color: #E0FBFC;
-    background-color: #3D5A80;
-    border-color: #3D5A80;
+    background-color: #EE6C4D;
+    border-color: #EE6C4D;
 }
 
 html {
