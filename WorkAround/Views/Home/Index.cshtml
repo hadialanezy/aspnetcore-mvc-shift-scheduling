@@ -13,8 +13,7 @@
     <div class="container-sm">
         <h3 style="text-align: center">Ledige vakter |<small class="text-muted"> <a asp-action="Calendar">Vis som kalender</a></small></h3>
 
-    @foreach (var item in Model.Shifts) {
-        @if(DateTime.Today.AddDays(3) >= item.StartDate)
+        @foreach (var item in Model.Shifts)
         {
             @if (DateTime.Today.AddDays(3) >= item.StartDate)
             {
