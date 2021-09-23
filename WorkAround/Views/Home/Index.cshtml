@@ -11,24 +11,23 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <div class="container-sm">
-        <h3 style="text-align: center">Ledige vakter |<small class="text-muted"> <a asp-action="Calendar">Vis som kalender</a></small></h3>
+        <h3 style="text-align: center; color: #293241">Ledige vakter |<small class="text-muted"> <a asp-action="Calendar" style="color: #EE6C4D; text-decoration: none;">Vis som kalender</a></small></h3>
 
         @foreach (var item in Model.Shifts)
         {
             @if (DateTime.Today.AddDays(3) >= item.StartDate)
             {
                 <div class="col">
-                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 3px solid #EE6C4D">
-                        <div class="card-body">
-                            <h5 class="card-title">@item.Type</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
-                            <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
-                            <div class="card-text">
+                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #3d5a80; border: 3px solid #EE6C4D; background: #e0fbfc;">
+                        <div class="card-body" >
+                            <h5 class="card-title" style="color: #293241">@item.Type |<small class="text-muted"> @item.Workspace.Name</small></h5>
+                            <div class="card-text" style="color: #293241">@item.StartDate.ToString("dd/MM")</div>
+                            <div class="card-text" style="color: #293241">
                                 @item.StartDate.ToString("HH:mm") -
                                 @item.EndDate.ToString("HH:mm")
                             </div>
                             <div>
-                                <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary" type="button" style="text-decoration: none; color: #E0FBFC; background: #3D5A80">TA VAKT</a>
+                                <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary" type="button" style="text-decoration: none; color: #E0FBFC; background: #ee6c4d; border: none">TA VAKT</a>
                             </div>
                         </div>
                     </div>
@@ -37,17 +36,16 @@
             else if (item.PreviouslyTaken)
             {
                 <div class="col">
-                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc; border: 3px solid #3D5A80 ">
+                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #3d5a80; border: 3px solid #3D5A80; background: #e0fbfc;">
                         <div class="card-body">
-                            <h5 class="card-title">@item.Type</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
-                            <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
-                            <div class="card-text">
+                            <h5 class="card-title" style="color: #293241">@item.Type |<small class="text-muted"> @item.Workspace.Name</small></h5>
+                            <div class="card-text" style="color: #293241">@item.StartDate.ToString("dd/MM")</div>
+                            <div class="card-text" style="color: #293241">
                                 @item.StartDate.ToString("HH:mm") -
                                 @item.EndDate.ToString("HH:mm")
                             </div>
                             <div>
-                                <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary" type="button" style="text-decoration: none; color: #E0FBFC; background: #3D5A80">TA VAKT</a>
+                                <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary" type="button" style="text-decoration: none; color: #E0FBFC; background: #ee6c4d; border: none">TA VAKT</a>
                             </div>
                         </div>
                     </div>
@@ -56,17 +54,16 @@
             else
             {
                 <div class="col">
-                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #ccc;">
+                    <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #3d5a80; background: #e0fbfc;">
                         <div class="card-body">
-                            <h5 class="card-title">@item.Type</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Rema 1000 Hasle</h6>
-                            <div class="card-text">@item.StartDate.ToString("dd/MM")</div>
-                            <div class="card-text">
+                            <h5 class="card-title" style="color: #293241">@item.Type |<small class="text-muted"> @item.Workspace.Name</small></h5>
+                            <div class="card-text" style="color: #293241">@item.StartDate.ToString("dd/MM")</div>
+                            <div class="card-text" style="color: #293241">
                                 @item.StartDate.ToString("HH:mm") -
                                 @item.EndDate.ToString("HH:mm")
                             </div>
                             <div>
-                                <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary" type="button" style="text-decoration: none; color: #E0FBFC; background: #3D5A80">TA VAKT</a>
+                                <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary" type="button" style="text-decoration: none; color: #E0FBFC; background: #ee6c4d; border: none">TA VAKT</a>
                             </div>
                         </div>
                     </div>
