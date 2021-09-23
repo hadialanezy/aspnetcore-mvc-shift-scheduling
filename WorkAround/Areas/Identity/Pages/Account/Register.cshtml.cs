@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
@@ -12,7 +11,6 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using WorkAround.Models;
 
@@ -47,9 +45,6 @@ namespace WorkAround.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            //[Required]
-            //public int WorkspaceId { get; set; }
-
             [Required]
             [EmailAddress]
             [Display(Name = "E-postadresse")]

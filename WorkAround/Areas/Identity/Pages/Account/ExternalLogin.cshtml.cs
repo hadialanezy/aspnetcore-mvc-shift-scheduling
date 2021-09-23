@@ -81,7 +81,6 @@ namespace WorkAround.Areas.Identity.Pages.Account
             }
 
             // Sign in the user with this external login provider if the user already has a login.
-            // Sign in the user with this external login provider if the user already has a login.
             var props = new AuthenticationProperties
             {
                 ExpiresUtc = DateTime.UtcNow.AddDays(5),

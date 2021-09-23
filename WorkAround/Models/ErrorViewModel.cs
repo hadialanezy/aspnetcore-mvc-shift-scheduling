@@ -1,4 +1,3 @@
-using System;
 
 namespace WorkAround.Models
 {
