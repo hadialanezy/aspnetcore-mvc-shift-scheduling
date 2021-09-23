@@ -3,23 +3,20 @@
 @using Microsoft.CodeAnalysis.CSharp.Syntax
 @inject SignInManager<Employee> SignInManager
 @inject UserManager<Employee> UserManager
-
 @{
     ViewData["Title"] = "Hjem";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-@if (SignInManager.IsSignedIn(User))
-{
+@if (SignInManager.IsSignedIn(User)) {
     <div class="container-sm">
         <h4 style="text-align: center; color: #e0fbfc">Ledige vakter | <a asp-action="Calendar" style="color: #EE6C4D; text-decoration: none;">Vis som kalender</a></h4>
 
-        @foreach (var item in Model.Shifts)
-        {
-            @if (DateTime.Today.AddDays(3) >= item.StartDate)
-            {
+        @foreach (var item in Model.Shifts) {
+            @if (DateTime.Today.AddDays(3) >= item.StartDate) {
                 <div class="col">
                     <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #293241; border: 3px solid #EE6C4D; background: #e0fbfc;">
-                        <div class="card-body" >
+                        <div class="card-body">
                             <h5 class="card-title" style="color: #293241">@item.Type |<small class="text-muted"> @item.Workspace.Name</small></h5>
                             <div class="card-text" style="color: #293241">@item.StartDate.ToString("dd/MM")</div>
                             <div class="card-text" style="color: #293241">
@@ -32,9 +29,7 @@
                         </div>
                     </div>
                 </div>
-            }
-            else if (item.PreviouslyTaken)
-            {
+            } else if (item.PreviouslyTaken) {
                 <div class="col">
                     <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #293241; border: 3px solid #3D5A80; background: #e0fbfc;">
                         <div class="card-body">
@@ -50,9 +45,7 @@
                         </div>
                     </div>
                 </div>
-            }
-            else
-            {
+            } else {
                 <div class="col">
                     <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #293241; background: #e0fbfc;">
                         <div class="card-body">
@@ -71,34 +64,30 @@
             }
         }
     </div>
-}
-else if (!SignInManager.IsSignedIn(User))
-{
+} else if (!SignInManager.IsSignedIn(User)) {
     <div class="container-md">
 
         <div class="card">
-            <h1 class="card-title" style="font-size: 40px; display: grid; margin-top: 30px; justify-content: center; text-align: center;">Ta kontroll <br/> over tiden din.</h1>
+            <h1 class="card-title" style="font-size: 40px; display: grid; margin-top: 30px; justify-content: center; text-align: center;">Ta kontroll <br /> over tiden din.</h1>
             <div class="row">
-                <img class="card-img-top col" style="width: 48%; margin-left: auto; margin-right: auto; display: block" src="pics/PhoneCheck.png"/>
-                <img class="card-img-top col" style="width: 48%; margin-left: auto; margin-right: auto; display: block" src="pics/Relaxing.png"/>
+                <img class="card-img-top col" style="width: 48%; margin-left: auto; margin-right: auto; display: block" src="pics/PhoneCheck.png" />
+                <img class="card-img-top col" style="width: 48%; margin-left: auto; margin-right: auto; display: block" src="pics/Relaxing.png" />
             </div>
 
             <div class="container-md" style="display: grid; margin-top: 30px; justify-content: center; text-align: center;">
                 <h4 class="card-text" style="font-style: normal; padding: 13px; font-weight: 200">Lei av kaotiske timelister og endeløse ringerunder på jobben? Da er WorkAround løsningen for deg.</h4>
                 <h4 class="card-text" style="font-style: normal; padding: 5px 15px 10px 15px; font-weight: 200">Ta ekstravakter, bytt med kolleger, og se hva du allerede har i kalenderen – så både du og sjefen kan fokusere på det som betyr noe.</h4>
             </div>
-            
+
             <div class="mx-auto">
                 <button class="mb-3 btn btn-primary card-link" type="button" asp-area="Identity" asp-page="/Account/Login">Logg inn</button>
             </div>
 
         </div>
-        
+
 
     </div>
-}
-else
-{
+} else {
     <div class="spinner-grow" role="status">
         <span class="visually-hidden"></span>
     </div>
