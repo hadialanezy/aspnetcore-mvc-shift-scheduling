@@ -3,44 +3,45 @@
     ViewData["Title"] = "Details";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
-<div>
-    <h4>Ta vakt</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Shift.Type)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Shift.Type)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Shift.StartDate)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Shift.StartDate)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Shift.EndDate)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Shift.EndDate)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Workspace)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Workspace.Name)
-        </dd>
-    </dl>
+<div class="container" style="background: #e0fbfc">
+    <div>
+        <h4 style="color: #293241;">Ta vakt</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Shift.Type)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Shift.Type)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Shift.StartDate)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Shift.StartDate)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Shift.EndDate)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Shift.EndDate)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Workspace)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Workspace.Name)
+            </dd>
+        </dl>
+    </div>
+    <div class="btn-group">
+        <a  class="btn btn-primary" type="button" style="text-decoration: none; color: #E0FBFC; background: #3D5A80" asp-action="Index" >TILBAKE</a>
+        <form asp-controller="Home" asp-action="TakeShift" asp-route-id="@Model.Shift.Id">
+            <button id="take-shift-btn" class="btn btn-primary" style="width: 100%; background: #3d5a80; color: #e0fbfc;" type="submit" >BEKREFT VAKT</button>
+        </form>
+    </div>
 </div>
-<div class="btn-group">
-    <a  class="btn btn-primary" type="button" style="text-decoration: none; color: #E0FBFC; background: #3D5A80" asp-action="Index" >TILBAKE</a>
-    <form asp-controller="Home" asp-action="TakeShift" asp-route-id="@Model.Shift.Id">
-        <button id="take-shift-btn" class="btn btn-primary" style="width: 100%; background: #3d5a80; color: #e0fbfc;" type="submit" >BEKREFT VAKT</button>
-    </form>
 
-</div>
 
 
 

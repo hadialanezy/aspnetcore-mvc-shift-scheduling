@@ -14,7 +14,7 @@
                 </svg>
             </div>
             <div style="width: 60%; margin: 0 auto; margin-right: 10px; text-align: end">
-                <p>
+                <p style="color: #293241">
                     <h5>@Html.DisplayFor(model => model.User.Name)</h5>
                     <div><h6 class="card-subtitle mb-2 text-muted">@Html.DisplayFor(model => model.User.Role)</h6></div>
                     <div><a href="mailto:@Model.User.Email">@Html.DisplayFor(model => model.User.Email)</a></div>
@@ -23,7 +23,7 @@
             </div>
         </div>
     <div style="text-align: center">
-        <h3>Mine Vakter |<small class="text-muted"> <a asp-controller="Calendar" asp-action="Index">Vis som kalender</a></small></h3>
+        <h3 style="color: #293241; text-align: center">Mine Vakter |<small class="text-muted"> <a style="color: #293241; text-decoration: none;" asp-controller="Calendar" asp-action="Index">Vis som kalender</a></small></h3>
     </div>
     <div id="SwapShiftAlertPlaceholder"></div>
 
