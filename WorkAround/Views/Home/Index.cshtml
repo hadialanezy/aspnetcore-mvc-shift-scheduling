@@ -11,7 +11,7 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <div class="container-sm">
-        <h3 style="text-align: center; color: #293241">Ledige vakter |<small class="text-muted"> <a asp-action="Calendar" style="color: #EE6C4D; text-decoration: none;">Vis som kalender</a></small></h3>
+        <h4 style="text-align: center; color: #293241">Ledige vakter | <a asp-action="Calendar" style="color: #EE6C4D; text-decoration: none;">Vis som kalender</a></h4>
 
         @foreach (var item in Model.Shifts)
         {
