@@ -5,9 +5,10 @@ using Microsoft.AspNetCore.Identity;
 namespace WorkAround.Models
 {
     public enum RoleType {
-        Låseansvarlig,
-        Kasse,
-        Kolonial,
+        Deltid,
+        Heltid,
+        Tilkallingsvikar,
+        
     }
     
     public class Employee : IdentityUser

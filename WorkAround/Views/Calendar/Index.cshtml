@@ -22,6 +22,7 @@
         .EventSettings(new ScheduleEventSettings { DataSource = ViewBag.appointments })
         .StartHour("06:00")
         .EndHour("24:00")
+        .FirstDayOfWeek(1)
         .TimeScale(ts => ts.Enable(true).Interval(120).SlotCount(1))
         .SelectedDate(new DateTime(2021, 9, 21))
         .Render()

@@ -6,6 +6,7 @@
 </div>
 @(Html.EJS().Schedule("schedule")
     .Height("300px")
+    .Readonly(true)
     .Views(view =>
     {
         view.Option(View.WorkWeek).WorkDays(ViewBag.workDays).Add();
