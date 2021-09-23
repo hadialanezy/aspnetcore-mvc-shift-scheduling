@@ -72,10 +72,6 @@ namespace WorkAroundTests
             if (result is NoContentResult noContentResult) Assert.AreEqual(204, noContentResult.StatusCode);
         }
 
-
-
-
-        //TODO Create class with test methods for adding/pulling info to/from db
         [Test]
 		public void Test_GiveAShiftToIda()
         {
