@@ -60,10 +60,7 @@
                 <a class="" asp-area="Identity" asp-page="/Account/Login"><i class="fas fa-sign-in-alt fa-2x" style="color: #EE6C4D"></i></a>
             </div>
         }
-
-    </footer>
-    <footer class="fixed-bottom position-fixed bottom 0 footer mt-auto py-0 text-muted" style="background-color: #293241; position: 0;">
-
+        
         @if (SignInManager.IsSignedIn(User))
         {
             <div class="row align-content-md-center m-1">
@@ -79,6 +76,7 @@
         }
 
     </footer>
+
 
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
