@@ -8,19 +8,19 @@ a.navbar-brand {
 }
 
 a {
-  color: #0366d6;
+    color: #3D5A80;
 }
 
 .btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+    color: #E0FBFC;
+    background-color: #3D5A80;
+    border-color: #3D5A80;
 }
 
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+    color: #E0FBFC;
+    background-color: #3D5A80;
+    border-color: #3D5A80;
 }
 
 html {
@@ -33,10 +33,10 @@ html {
 }
 
 .border-top {
-  border-top: 1px solid #e5e5e5;
+  border-top: none;
 }
 .border-bottom {
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: none;
 }
 
 .box-shadow {
