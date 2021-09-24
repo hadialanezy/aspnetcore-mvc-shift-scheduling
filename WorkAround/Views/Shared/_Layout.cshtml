@@ -33,7 +33,7 @@
     <header>
         <nav class="box-shadow p-1" style="background-color: #293241">
             <div class="container">
-                <a class="navbar-brand justify-content-sm-center" asp-area="" asp-controller="Home" asp-action="Index"><img src="./pics/WA1orange.png" style="width: 60%;" /></a>
+                <a class="navbar-brand justify-content-sm-center" asp-area="" asp-controller="Home" asp-action="Index"><img src="/pics/WA1orange.png" style="width: 60%;" /></a>
 
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <partial name="_LoginPartial" />
@@ -47,7 +47,7 @@
         </main>
     </div>
 
-    <footer class="fixed-bottom position-fixed bottom 0 footer mt-auto py-0 text-muted" style="background-color: #293241;">
+    <footer class="fixed-bottom position-fixed bottom 0 footer mt-auto py-0 text-muted p-2" style="background-color: #293241;">
 
         @if (!SignInManager.IsSignedIn(User))
         {
