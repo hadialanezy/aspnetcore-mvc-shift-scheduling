@@ -115,11 +115,12 @@ namespace WorkAround.Data
                     EndDate = new DateTime(2021, 09, 30, 16, 0, 0),
                     WorkspaceId = 1
                 },
-                new Shift() {
+                new Shift() 
+                {
                     Id = 5,
                     Type = ShiftType.Tidligvakt,
-                    StartDate = new DateTime(2021, 09, 29, 8, 0, 0),
-                    EndDate = new DateTime(2021, 09, 29, 16, 0, 0),
+                    StartDate = new DateTime(2021, 9, 29, 8, 0, 0),
+                    EndDate = new DateTime(2021, 9, 29, 16, 0, 0),
                     WorkspaceId = 1
                 },
                 new Shift() {
@@ -132,15 +133,15 @@ namespace WorkAround.Data
                 new Shift() {
                     Id = 7,
                     Type = ShiftType.Senvakt,
-                    StartDate = new DateTime(2021, 09, 28, 15, 0, 0),
-                    EndDate = new DateTime(2021, 09, 28, 23, 0, 0),
+                    StartDate = new DateTime(2021, 9, 28, 15, 0, 0),
+                    EndDate = new DateTime(2021, 9, 28, 23, 0, 0),
                     WorkspaceId = 1
                 },
                 new Shift() {
                     Id = 8,
                     Type = ShiftType.Tidligvakt,
-                    StartDate = new DateTime(2021, 09, 31, 8, 0, 0),
-                    EndDate = new DateTime(2021, 09, 31, 16, 0, 0),
+                    StartDate = new DateTime(2021, 9, 30, 8, 0, 0),
+                    EndDate = new DateTime(2021, 9, 30, 16, 0, 0),
                     WorkspaceId = 1
                 });
                 
