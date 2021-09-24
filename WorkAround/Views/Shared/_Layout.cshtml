@@ -1,5 +1,7 @@
 ﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.Extensions.Configuration
 @using Syncfusion.EJ2
+@using System
 @inject SignInManager<Employee> SignInManager
 @inject UserManager<Employee> UserManager
 
@@ -20,6 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
+
     <!-- Syncfusion Essential JS 2 Styles -->
     <link rel="stylesheet" href="https://cdn.syncfusion.com/ej2/material.css" />
 
@@ -33,14 +36,6 @@
                 <a class="navbar-brand justify-content-sm-center" asp-area="" asp-controller="Home" asp-action="Index"><img src="./pics/WA1orange.png" style="width: 60%;" /></a>
 
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        @if (SignInManager.IsSignedIn(User))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-grey" asp-area="" asp-controller="Employee" asp-action="Index"><i class="far fa-user-circle fa-2x" style="color: #EE6C4D;"> </i></a>
-                            </li>
-                        }
-                    </ul>
                     <partial name="_LoginPartial" />
                 </div>
             </div>
@@ -52,31 +47,27 @@
         </main>
     </div>
 
-    <footer class="fixed-bottom position-fixed bottom 0 footer mt-auto py-0 text-muted" style="background-color: #293241; position: 0;">
+    <footer class="fixed-bottom position-fixed bottom 0 footer mt-auto py-0 text-muted" style="background-color: #293241;">
 
         @if (!SignInManager.IsSignedIn(User))
         {
-            <div class="row align-content-md-center m-1 ">
-                <a class="" asp-area="Identity" asp-page="/Account/Login"><i class="fas fa-sign-in-alt fa-2x" style="color: #EE6C4D"></i></a>
+            <div class="row">
+                <a asp-area="Identity" asp-page="/Account/Login" class="fas fa-sign-in-alt fa-2x" style="padding-left: 87%; color: #EE6C4D"></a>
             </div>
         }
-        
+
         @if (SignInManager.IsSignedIn(User))
         {
-            <div class="row align-content-md-center m-1">
+            <div class="row align-content-md-center m-2">
                 <a class="col form-inline col m-1" asp-area="" asp-controller="Home" asp-action="Index"> <i class="fas fa-home fa-2x" style="color: #EE6C4D"></i> </a>
                 <a class="col form-inline col m-1" asp-area="" asp-controller="Employee" asp-action="Index"><i class="far fa-user-circle fa-2x" style="color: #EE6C4D;"> </i></a>
                 <a class="col form-inline col m-1" asp-area="Identity" asp-page="/Account/Manage/Index" type="submit" title="Manage"><i class="fas fa-cog fa-2x" style="color: #EE6C4D;"></i></a>
-
-                <form class="col form-inline col" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new {area = ""})">
-                    <button type="submit" class=" col nav-link btn btn-link"><i class="fas fa-sign-out-alt fa-2x" style="color: #EE6C4D"></i></button>
-                </form>
+                <a class="col form-inline col m-1" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new {area = ""})"  type="submit" title="Manage"><i class="fas fa-sign-out-alt fa-2x" style="color: #EE6C4D;"></i></a>
 
             </div>
         }
 
     </footer>
-
 
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

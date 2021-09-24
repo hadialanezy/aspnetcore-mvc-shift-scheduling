@@ -29,7 +29,8 @@
                         </div>
                     </div>
                 </div>
-            } else if (item.PreviouslyTaken) {
+            } 
+            else if (item.PreviouslyTaken) {
                 <div class="col">
                     <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #293241; border: 5px solid #98C1D9; background: #98C1D9; ">
                         <div class="card-body">
@@ -45,7 +46,8 @@
                         </div>
                     </div>
                 </div>
-            } else {
+            } 
+            else {
                 <div class="col">
                     <div class="card" style="width: 100%; margin-bottom: 10px; box-shadow: 5px 5px 3px #293241; border: 5px solid #e0fbfc; background: #e0fbfc; ">
                         <div class="card-body">
@@ -64,8 +66,9 @@
             }
         }
     </div>
-} else if (!SignInManager.IsSignedIn(User)) {
-    <div class="container-md">
+} 
+else if (!SignInManager.IsSignedIn(User)) {
+    <div class="container">
 
         <div class="card">
             <h1 class="card-title" style="font-size: 40px; display: grid; margin-top: 30px; justify-content: center; text-align: center;">Ta kontroll <br /> over tiden din.</h1>
@@ -79,18 +82,11 @@
                 <h4 class="card-text" style="font-style: normal; padding: 5px 15px 10px 15px; font-weight: 200">Ta ekstravakter, bytt med kolleger, og se hva du allerede har i kalenderen – så både du og sjefen kan fokusere på det som betyr noe.</h4>
             </div>
 
-            <div class="mx-auto">
-                <button class="mb-3 btn btn-primary card-link" type="button" asp-area="Identity" asp-page="/Account/Login">Logg inn</button>
-            </div>
-
         </div>
 
 
     </div>
-} else {
-else
-{
-else
+} else
 {
     <div class="spinner-grow" role="status">
         <span class="visually-hidden"></span>
