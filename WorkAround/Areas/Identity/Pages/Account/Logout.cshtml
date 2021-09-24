@@ -5,11 +5,11 @@
 }
 
 <header>
-    <h1>@ViewData["Title"]</h1>
+    <h1 style="color: #E0FBFC;">@ViewData["Title"]</h1>
     @{
         if (User.Identity.IsAuthenticated)
         {
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+            <form class="form-inline" style="color: #EE6C4D;" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
                 <button type="submit" class="nav-link btn btn-link text-dark">Klikk her for å logge av.</button>
             </form>
         }
