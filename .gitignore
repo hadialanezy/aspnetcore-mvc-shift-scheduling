@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Google credentials and tokens
+client_secret*.json
+credential*.json
+Token.json/
